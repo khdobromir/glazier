@@ -1,0 +1,17 @@
+{
+  "units": "metres, +Y up, normalized fraction of one fixed step; point/cast square half-size swept against moving AABB; exact contact, then separation in controller",
+  "cases": [
+    {"name":"thin metal catches a return moving 12m this tick", "from":[0,1],"to":[12,1],"half":[0.05,0.05],"box":[4.0,0.0,4.02,2.0],"box_delta":[0,0],"enter":0.32916666666667},
+    {"name":"same wall approached from the right","from":[12,1],"to":[0,1],"half":[0.05,0.05],"box":[4,0,4.02,2],"box_delta":[0,0],"enter":0.66083333333333},
+    {"name":"parallel below slab","from":[0,-1],"to":[12,-1],"half":[0.05,0.05],"box":[4,0,4.02,2],"box_delta":[0,0],"enter":null},
+    {"name":"moving wall sweeps stationary shard","from":[2,1],"to":[2,1],"half":[0,0],"box":[4,0,5,2],"box_delta":[-4,0],"enter":0.5},
+    {"name":"simultaneous diagonal corner","from":[0,0],"to":[2,2],"half":[0,0],"box":[1,1,1.5,1.5],"box_delta":[0,0],"enter":0.5},
+    {"name":"box and shard parallel, no relative motion","from":[3,1],"to":[4,1],"half":[0,0],"box":[4,0,5,2],"box_delta":[1,0],"enter":null},
+    {"name":"edge at end counts","from":[0,2],"to":[4,2],"half":[0,0],"box":[4,0,5,2],"box_delta":[0,0],"enter":1}
+  ],
+  "orders": [
+    {"input":[[0.2,"enemy","mantis"],[0.4,"solid","rim"],[0.5,"enemy","moth"]],"resolve":["hit:mantis","lodge:rim"]},
+    {"input":[[0.4,"enemy","mantis"],[0.4,"solid","rim"],[0.4,"pickup","fire"]],"resolve":["lodge:rim"]},
+    {"input":[[0.2,"enemy","moth"],[0.23,"enemy","moth"],[0.4,"enemy","mantis"],[0.9,"pickup","fire"]],"resolve":["hit:moth","hit:mantis","catch:fire"]}
+  ]
+}

@@ -1,0 +1,22 @@
+{
+  "contract": "Each value gN denotes a complete validated same-bundle resume and death-safe snapshot. .tmp and .bak.tmp are never published generations. Incompatible newer schema is protected; never downgrade it silently.",
+  "load": [
+    {"name":"clean slot","primary":null,"backup":null,"tmp":null,"expect":"empty"},
+    {"name":"first save before rename","primary":null,"backup":null,"tmp":"g1","expect":"empty"},
+    {"name":"valid previous primary plus complete pending","primary":"g6","backup":"g5","tmp":"g7","expect":"g6"},
+    {"name":"new backup installed before primary replace","primary":"g6","backup":"g6","tmp":"g7","expect":"g6"},
+    {"name":"primary published","primary":"g7","backup":"g6","tmp":null,"expect":"g7"},
+    {"name":"truncated primary","primary":"truncated","backup":"g6","tmp":"g7","expect":"g6-with-notice"},
+    {"name":"structural duplicate slot even though JSON parses","primary":"duplicate-slot","backup":"g6","tmp":null,"expect":"g6-with-notice"},
+    {"name":"missing primary, valid backup","primary":null,"backup":"g6","tmp":null,"expect":"g6-with-notice"},
+    {"name":"new schema primary from later release","primary":"future-schema","backup":"g6","tmp":null,"expect":"incompatible-no-write"},
+    {"name":"both damaged","primary":"truncated","backup":"duplicate-slot","tmp":null,"expect":"damaged-no-write"},
+    {"name":"missing primary, corrupt backup","primary":null,"backup":"truncated","tmp":null,"expect":"damaged-no-write"},
+    {"name":"incompatible backup only","primary":null,"backup":"future-schema","tmp":"g7","expect":"incompatible-no-write"}
+  ],
+  "integration": [
+    "Save after an early gift, exit process, remove temporary files, traverse both middle branches, identify exact current pane on the late repair or the ordinary mend if no gift ever took place.",
+    "Kill the hero and trigger the door on the same tick: restored snapshot includes the old room, health, marks, all arena actors, encounter flag and exact anchor ownership, not a mixture from before and after the threshold.",
+    "Kill process at each I/O boundary (written/flush/backup-temp/backup-installed/primary-installed/dir-flushed), then separately inject a real failed write. Reload must report a valid committed generation or an explicit error. Directory fsync uncertainty after replace is never an acknowledged durable success."
+  ]
+}
