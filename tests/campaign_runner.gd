@@ -673,6 +673,7 @@ func do_reload()->bool:
 			if not same(next.ledger.snapshot().plates.get(id,{}),before.ledger.plates[id]):
 				return fail("save/resume changed "+str(id)+" : "+str(before.ledger.plates[id])+" -> "+str(next.ledger.snapshot().plates.get(id,{})))
 		return fail("save/resume changed number of physical identities")
+	s.store.snapshot_validator=Callable() # release old weak callback before discarding this test session
 	s=next;inputs.append({"ticks":0,"save_resume":true});note("saved and loaded generation "+str(bundle.generation))
 	# New scene loses held edges, as the normal input focus restart would.
 	previous_jump=false;attack_hold=false
@@ -746,6 +747,9 @@ func report()->void:
 		if f!=null:f.store_string(JSON.stringify(result))
 		else:printerr("unable to write campaign report")
 	print("CAMPAIGN ",JSON.stringify({"status":result.status,"room":result.room,"frames":frames,"deaths":deaths,"flags":s.flags,"gift_id":gifted,"counts":_counts}))
+	# Release the standalone test session before the release template tears down its script cache.
+	s.store.snapshot_validator=Callable()
+	s=null
 	quit(0 if completed else 1)
 func _initialize()->void:
 	for item:String in OS.get_cmdline_user_args():
