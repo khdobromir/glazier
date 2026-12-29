@@ -136,11 +136,12 @@ func recover() -> bool:
 	active = true
 	_notice("Огонь возвращён к последней безопасной печи.")
 	_emit("checkpoint", {"position":player.pos})
+	save()
 	return true
 
 func _enter(id: String, at: Vector2, settle: bool = true) -> void:
 	if settle and not room_id.is_empty():
-		ledger.retract_blade()
+		ledger.retract_blade(_mass_limit(),room_id,player.pos)
 		ledger.settle_room(room_id, _vec(room_data.collector))
 		memory[room_id] = chamber.snapshot()
 	room_id = id
@@ -148,6 +149,7 @@ func _enter(id: String, at: Vector2, settle: bool = true) -> void:
 	room_data = rooms[id]
 	chamber.enter(room_data, flags, memory.get(id, {}))
 	player.reset(at)
+	player.set_position(at,ledger.body_count())
 	if not visited.has(id): visited.append(id)
 	pending_swap = ""
 	pending_offer = false
@@ -194,7 +196,7 @@ func _ability(flag: String) -> void:
 func _impact(from: Vector2) -> bool:
 	if ledger.invulnerable_ticks > 0 or player.dodge_ticks > 0: return true
 	var before := ledger.body_count()
-	var alive := ledger.hit(room_id, player.pos, from)
+	var alive := ledger.hit(room_id, player.pos, from, _mass_limit())
 	if not alive:
 		_emit("died", {"position":player.pos})
 		recover()
@@ -265,7 +267,12 @@ func _blocking_rects() -> Array[Rect2]:
 	var r := chamber.solids().duplicate()
 	r.append_array(chamber.one_ways())
 	r.append_array(ledger.support_rects(room_id))
+	for platform: Dictionary in chamber.moving_platforms():
+		if platform.get("rect") is Rect2: r.append(platform.rect)
 	return r
+
+func _mass_limit() -> int:
+	return 8 if player.can_stand(player.pos,8,_blocking_rects()) else 3
 
 func _heat(aim: Vector2) -> void:
 	var obstacles := _blocking_rects()
@@ -317,7 +324,7 @@ func _transfer(aim: Vector2) -> void:
 	if ledger.transfer(String(pane.id),room_id,player.pos,feet,_blocking_rects(),clear):
 		player.set_position(feet,1)
 		_joint("transfer",destination)
-		if not target.is_empty() and target.kind == "ending_socket": _finish(String(target.variant))
+		if not target.is_empty() and target.kind == "ending_socket" and destination.distance_to(_vec(target.at))<=1.1: _finish(String(target.variant))
 	else: _notice("Пламя не может собраться у этой кромки.")
 
 func _selected_body() -> String:
@@ -331,8 +338,8 @@ func _pickups() -> void:
 	if ledger.body_count() >= 8: return
 	var p := _near_plate(player.pos+Vector2(0,0.45),0.72,["loose","collector","stock"])
 	if p.is_empty() or String(p.get("claim","")) == "world": return
-	var clear := player.can_stand(player.pos,ledger.body_count()+1,chamber.solids())
-	ledger.gather(String(p.id),room_id,player.pos,clear)
+	var clear := player.can_stand(player.pos,ledger.body_count()+1,_blocking_rects())
+	ledger.gather(String(p.id),room_id,player.pos,clear,_blocking_rects())
 
 func _interact() -> void:
 	var options := chamber.interactions(player.pos,flags)
@@ -386,8 +393,8 @@ func _interact() -> void:
 					_emit("signature",{"id":gift,"position":player.pos})
 					_notice(String(i.get("original" if ledger.first_gift==gift else "other","Этот звон тебе знаком.")) + " F ещё раз — забрать / обменять.")
 					if pending_swap == gift:
-						var clear := player.can_stand(player.pos,ledger.body_count()+1,chamber.solids())
-						var ok := ledger.gather(gift,room_id,player.pos,clear) if ledger.body_count()<8 else ledger.swap(gift,_selected_body(),room_id,player.pos,true)
+						var clear := player.can_stand(player.pos,ledger.body_count()+1,_blocking_rects())
+						var ok := ledger.gather(gift,room_id,player.pos,clear,_blocking_rects()) if ledger.body_count()<8 else ledger.swap(gift,_selected_body(),room_id,player.pos,true,_blocking_rects())
 						if ok: checkpoint()
 						pending_swap = ""
 					else: pending_swap=gift
@@ -408,9 +415,9 @@ func _interact() -> void:
 		pending_swap = ""
 		return
 	if ledger.body_count()<8:
-		ledger.gather(String(pane.id),room_id,player.pos,player.can_stand(player.pos,ledger.body_count()+1,chamber.solids()))
+		ledger.gather(String(pane.id),room_id,player.pos,player.can_stand(player.pos,ledger.body_count()+1,_blocking_rects()),_blocking_rects())
 	elif pending_swap == String(pane.id):
-		if ledger.swap(String(pane.id),_selected_body(),room_id,player.pos,true):
+		if ledger.swap(String(pane.id),_selected_body(),room_id,player.pos,true,_blocking_rects()):
 			_notice("Пластина заменена. Прежняя осталась здесь.")
 			checkpoint()
 		pending_swap = ""
@@ -477,7 +484,7 @@ func tick(command: Dictionary) -> void:
 		return
 	var aim := _vec(command.get("aim",Vector2(player.facing,0))).normalized()
 	if aim.length_squared()<0.1: aim=Vector2(player.facing,0)
-	if player.blade_request == 0: ledger.retract_blade()
+	if player.blade_request == 0: ledger.retract_blade(_mass_limit(),room_id,player.pos)
 	elif player.blade_request > 0:
 		if not ledger.begin_blade(player.blade_request): player.cancel_extension()
 		else:
@@ -502,10 +509,12 @@ func tick(command: Dictionary) -> void:
 	var projectile_solids := solids.duplicate()
 	projectile_solids.append_array(chamber.one_ways())
 	projectile_solids.append_array(_anchor_boxes())
-	var expansion_clear := player.can_stand(player.pos,mini(8,ledger.body_count()+1),solids)
-	if not _consume(ledger.step(room_id,player.pos,player.box(),projectile_solids,hits,expansion_clear,chamber.moving_platforms())): return
+	var expansion_clear := player.can_stand(player.pos,mini(8,ledger.body_count()+1),_blocking_rects())
+	if not _consume(ledger.step(room_id,player.pos,player.box(),projectile_solids,hits,expansion_clear,chamber.moving_platforms(),_mass_limit())): return
 	_pickups()
+	_consume(ledger.drain_events())
 	if command.get("interact_pressed",false): _interact()
+	if current_room!=room_id: return
 	if command.get("release_pressed",false):
 		var p := _near_plate(player.pos+aim*1.1,1.65,["support"])
 		if not p.is_empty():

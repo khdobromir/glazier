@@ -44,15 +44,16 @@ func _ready() -> void:
 	ui = GlazierUI.new()
 	add_child(ui)
 	ui.action.connect(_action)
+	ui.cue.connect(func(kind:String):audio.event(kind,0.0,0.0))
 	ui.set_settings(settings)
 	session = GlazierSession.new()
 	var args:=OS.get_cmdline_user_args()
 	if "--benchmark" in args:
 		mode="benchmark"
-		session.setup(world,"user://benchmark-"+str(Time.get_ticks_usec())+".save")
 		var bench_script:=load("res://game/benchmark.gd")
 		if bench_script==null:
 			push_error("Missing benchmark module"); get_tree().quit(2); return
+		session.setup(world,bench_script.temporary_save_path())
 		var benchmark:Node=bench_script.new()
 		add_child(benchmark); benchmark.setup(session,view,audio,ui); benchmark.start(args)
 		return
@@ -267,7 +268,7 @@ func _command() -> Dictionary:
 		"transfer_pressed":Input.is_action_just_pressed("transfer"),"release_pressed":release_ticks==19}
 
 func _physics_process(_dt:float) -> void:
-	if session == null or not focused: return
+	if mode=="benchmark" or session == null or not focused: return
 	if mode!="game":
 		if Input.is_action_just_pressed("pause"): ui.back()
 		return
