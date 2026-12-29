@@ -12,7 +12,8 @@ python3 - "$tmp" <<'PY'
 import pathlib,sys
 p=pathlib.Path(sys.argv[1])
 cfg=p/'project.godot'
-s=cfg.read_text().replace('[application]','[application]\nrun/main_loop_type="GlazierCampaignTest"')
+s=cfg.read_text().replace('[application]','[application]\nrun/main_loop_type="GlazierCampaignTest"').replace('run/main_scene="res://game/main.tscn"','run/main_scene="res://tests/qa_empty.tscn"')
+(p/'tests/qa_empty.tscn').write_text('[gd_scene format=3]\n\n[node name="QANoop" type="Node"]\n')
 cfg.write_text(s)
 exp=p/'export_presets.cfg'
 s=exp.read_text().replace('tests/*,','')

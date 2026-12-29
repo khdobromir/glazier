@@ -28,3 +28,19 @@ SHA256 at the verified run:
 - `game/core/ledger.gd`: `f6a34e6749d12a3dafdd4a7b5c5a776ec455b1a656a22f765ea36f581bcc9cf5`
 - `game/world/runtime.gd`: `b1a82e7f873e49e583ce4ba2550ae6ebbde6cb2f62100b6cd41850bde181e341`
 - `game/world/encounters.gd`: `0148a14b4757b9e894f3d2f496932194b33ea730afa85e46a837710ccd4599f0`
+
+## Pre-final exported QA release
+
+At committed checkpoint `25f8602`, the official Linux release template exported the complete source from a clean Git archive with a **separate QA-only main loop**. The resulting standalone executable (no editor, no Godot SDK) ran both branch sessions and independent replay with exit 0. All three reports matched the source-run inputs, events, counts, flags, ending, gift, room and postcredits state exactly. This is a genuine release-template check of the game simulation, not a claim that the ordinary UI-driven executable was played end-to-end. One QA teardown warning was observed in the garden run (save/load instantiated a second session); test-only teardown was subsequently made explicit, pending release rerun.
+
+## Optional mastery paths (52-room campaign)
+
+`godot --headless --path . --script res://tests/campaign_mastery.gd -- --branch=tide --ending=lamp --continuous --no-gift --mastery=white.lantern,court.streetpress,garden.growth,tide.breakwater,choir.archive`
+
+All five new optional rooms were subsequently exercised in one uninterrupted fresh-game route through the tide-first lamp ending. With the optional `--mastery-rewards` mode, each of the five upper unique `stock2` reward IDs was physically collected or explicitly exchanged and confirmed in the body view. The runner also visited each witness position, obtained the authored flags, opened each different actual return gate, returned via the existing lower Choir circuit and the normal hearth door, and saved at its furnace. **PASS**: 23,107 ticks (385.12 simulated seconds), 45 distinct rooms, 107 room entries, 24 actual joints, 0 deaths. This verifies the paths used, not every possible action in all 52 rooms.
+
+## Final production checkpoint and exported QA
+
+Production code/data revision: `45581ca720c408c2eb4f35beb0c6419878dc2e98`. The QA export of this exact revision completed both branch routes and independent replay with exit 0. Frames, significant events, input commands, progression flags, counts, ending and final hearth state exactly matched the earlier source/checkpoint traces.
+
+The verbose QA release teardown identified the temporary warning as the normal main scene's intro music and menu-move sound starting immediately before the scripted SceneTree termination. No player, ledger, or chamber was among the leaked objects. A QA-only blank startup scene separates this test entry point from the normal scene/audio initialization; the actual game still uses its ordinary main scene.
