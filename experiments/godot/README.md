@@ -38,3 +38,15 @@ It downloads version-pinned Debian distribution packages into an ignored directo
 2. **Change a casting material:** edit one canonical swatch in the shared art source and run the relevant generator so the JSON/GLB stay paired; both test clients reload from disk. For optical response rather than color, edit one shader material family in this folder. The test loads raw GLBs at runtime to avoid a second copy: convenient for this comparison, slower to start and less editor-friendly than imported, compressed PackedScenes for production.
 3. **Change the telegraph onset:** one `telegraph_start_seconds` field. Pose envelopes and physical collision remain independent; rerun the eight-second clip for contact review. The right elbow/forearm keys are shared between the animated test and snapshots, not hand-painted over still frames.
 4. Production would benefit from imported PackedScenes and an inspector preview gizmo for the extent of the solid top; this experiment deliberately does not implement a room designer, hit damage, AI, save system or HUD.
+
+## Exact production export template acquisition
+
+For editor version 4.8.stable.official.6b1d9928d, on Linux x86_64:
+
+```sh
+python3 tools/get_linux_template.py "$HOME/.cache/glazier/godot-4.8"
+"$HOME/.cache/glazier/godot-4.8/linux_release.x86_64" --version
+sha256sum "$HOME/.cache/glazier/godot-4.8/linux_release.x86_64"
+```
+
+Reads only the needed ZIP member over HTTPS byte ranges from the official Godot builds release `https://github.com/godotengine/godot-builds/releases/download/4.8-stable/Godot_v4.8-stable_export_templates.tpz` (archive length 1,351,038,273). The central entry is `templates/linux_release.x86_64`, decompressed length 75,827,976 bytes, CRC32 3984460190; the extracted ELF SHA-256 is `b82e14a8372e07ac58abf333459175bbe2c156e2c66258390dcc7adb4900a535`. The extraction script checks all three. No install or package-manager changes; use the resulting file as the Linux export preset's custom release template. Only the script goes into Git.

@@ -3,7 +3,7 @@
 Usage: python tools/software_display.py godot --display-driver wayland --audio-driver Dummy ...
 If no packaged Weston or Vulkan ICD exists, fetch and unpack verified Debian distribution artifacts locally.
 """
-import hashlib,json,lzma,os,pathlib,socket,subprocess,sys
+import hashlib,json,lzma,os,pathlib,re,socket,subprocess,sys
 D=pathlib.Path(__file__).resolve().parents[1]/'.local-tools'
 D.mkdir(exist_ok=True)
 root=D/'root';lib=root/'usr/lib/x86_64-linux-gnu'
@@ -25,8 +25,11 @@ if not (D/'verified').exists():
     if found!=packages.keys():raise SystemExit('missing Debian package')
     (D/'verified').touch()
 xdg=D/'xdg';xdg.mkdir(exist_ok=True,mode=0o700)
+profile=os.environ.get('GLAZIER_CAPTURE_PROFILE','')
+if profile and not re.fullmatch('[a-z0-9_-]+',profile):raise SystemExit('Invalid local capture profile')
+user_dir=D/'profiles'/profile if profile else D
 a,b=socket.socketpair()
-env={**os.environ,"XDG_RUNTIME_DIR":str(xdg),"XDG_CACHE_HOME":str(D/'cache'),"XDG_DATA_HOME":str(D/'data'),"XDG_CONFIG_HOME":str(D/'cfg'),"LD_LIBRARY_PATH":f"{lib}:{lib}/weston","WESTON_MODULE_MAP":';'.join(f'{p.name}={p}' for folder in ('weston','libweston-14') for p in (lib/folder).glob('*.so')),"VK_DRIVER_FILES":str(root/'usr/share/vulkan/icd.d/lvp_icd.json'),"LIBGL_ALWAYS_SOFTWARE":"1","LP_NUM_THREADS":"4","WAYLAND_DISPLAY":"glazier-single"}
+env={**os.environ,"XDG_RUNTIME_DIR":str(xdg),"XDG_CACHE_HOME":str(D/'cache'),"XDG_DATA_HOME":str(user_dir/'data'),"XDG_CONFIG_HOME":str(user_dir/'cfg'),"LD_LIBRARY_PATH":f"{lib}:{lib}/weston","WESTON_MODULE_MAP":';'.join(f'{p.name}={p}' for folder in ('weston','libweston-14') for p in (lib/folder).glob('*.so')),"VK_DRIVER_FILES":str(root/'usr/share/vulkan/icd.d/lvp_icd.json'),"LIBGL_ALWAYS_SOFTWARE":"1","LP_NUM_THREADS":"4","WAYLAND_DISPLAY":"glazier-single"}
 compositor=subprocess.Popen([str(root/'usr/bin/weston'),'--backend=headless','--renderer=pixman','--shell=kiosk','--width=1920','--height=1080','--no-config'],env={**env,'WAYLAND_SERVER_SOCKET':str(a.fileno())},pass_fds=(a.fileno(),),stdout=sys.stderr)
 a.close()
 try:
