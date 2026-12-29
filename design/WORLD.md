@@ -8,7 +8,7 @@
 - **Garden:** threshold → nursery (weld) → seam bed → iris. The canopy route through the weaver and pollen falls back into the graft ward; the lower iris edge goes directly there. The herbarium pays off the nurse's earlier missing arm, with a shortcut if returning with draw.
 - **Tide:** mouth → measure (draw) → moving trough → dry banks → anchor → lock. The laundry below is an optional loop, not a mandatory lore text. The counterweight unlocks the basket in the first region. Dew drain ↔ drip bridge joins the two middle routes without requiring the fork again.
 - **Cathedral:** both branch bosses leave the two mechanisms of the confluence ready. Weld a step, draw to the dry lip. Obtain conduct; the lower floor route and high balcony route merge at the choir. A dusty register leads to the optional Restorer. Neither secret rooms nor that fight are prerequisites for the die.
-- **White Crucible:** ash → safe wick training → tongs. The return flue first appears to lead further into the works; it emerges *behind* Ruta's bellows. Opening this side and witnessing the original hearth is required before the measuring desk opens. Endgame: die → outer sill for consequences/credits → first hearth, all remaining secrets accessible.
+- **White Crucible:** ash → safe wick training → tongs. The tongs retain a real *optional* upper flame socket; do not strip the player to one pane in three consecutive doors. Wick training and the homeward transfer remain compulsory. The return flue first appears to lead further into the works; it emerges *behind* Ruta's bellows. Opening this side and witnessing the original hearth is required before the measuring desk opens. Endgame: die → outer sill for consequences/credits → first hearth, all remaining secrets accessible.
 
 ## Runtime contract
 
@@ -29,3 +29,17 @@ python3 tools/validate_world.py
 python3 tools/validate_world.py --route ferryman   # ordered targets, not a playthrough
 ```
 The checker validates IDs and cross-references, physically supported authored points, material stock, challenge bindings, both branch orders, all main gates, optional/mandatory reachability, postcredits revisit and exhausted-stock **abstract** escape routes. Its graph treats a currently unlocked boss/action as possible; it cannot establish beatability, actual jump ranges, camera readability, accessibility, an honest 3–5 h duration, or that a rendered gate is bound to the right input. Those need the production controller and staged input recordings. In particular, do not report the graph's shortest route as a playthrough. Manual capture targets: greenhouse at full/one pane; first donation and the identical pane returned at full body; both branches in reverse orders; one boss at minimal mass; return from the Outer Sill.
+
+### Production room checks (Godot 4.8, headless)
+
+```sh
+godot --headless --path . --script res://tests/world_parse.gd
+godot --headless --path . --script res://tests/world_behavior.gd
+godot --headless --path . --script res://tests/world_tactics.gd
+godot --headless --path . --script res://tests/world_low_mass.gd
+godot --headless --path . --script res://tests/world_combat_probe.gd
+```
+
+These cover 47 streamed rooms; 22 attack/recovery transitions; distinct two-phase bosses; closed, compound and reinstated joints; missed/committed return cuts; carrier drop, reflector side, grounded claw pin, siphon deflection and the actual reversed trough; an extra last-form route only when a recoverable player-owned pane is left behind. The low-clearance probe uses ordinary player motion on two actual optional apertures (1 pane fits, 8 panes must go up). They do not sample GPU time. The combat probe starts **independently at each authored arena checkpoint** with eight panes and the return cut. It compares rushing once then spamming the short hit in place against moving, throwing and retrieving. The first tuning allowed five stationary wins; bracing, finite exposes and actual post-action steps replaced that behavior without increasing HP. Require zero stationary wins and six mobile wins within the bounded probe; don't turn the bot's completion times into claimed human duration. `tests/campaign_runner.gd` is separate and runs the actual integrated session.
+
+When integrating, keep `solids` and `one_ways` separate from `moving_platforms()`; include movable limbs and the die's material-derived second route as one-way supports, not extra decorative surfaces. Each authoritative plate carries a `voiceIndex` into the audio bank and a four-field `glyph` distinct across the entire baseline manifest. Region `audioKey` and boss ID are the audio-bank keys.
