@@ -404,6 +404,7 @@ func _interact() -> void:
 					return
 			"learn","lever","witness":
 				_ability(String(i.flag))
+				if not String(i.get("text","")).is_empty(): _notice(String(i.text))
 				return
 			"epilogue":
 				if ending.is_empty():
