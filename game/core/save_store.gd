@@ -48,7 +48,7 @@ func _snapshot_ok(s: Variant) -> bool:
 	if s["ledger"]["room"] != s["room"]:
 		return false
 	for key: Variant in s["flags"]:
-		if not key is String or not s["flags"][key] is bool:
+		if not key is String or not _ledger.flag_exists(key) or not s["flags"][key] is bool:
 			return false
 	for flag: String in _ledger.ABILITIES:
 		if bool(s["flags"].get(flag,false)) != (flag in s["ledger"]["abilities"]):
@@ -61,7 +61,24 @@ func _snapshot_ok(s: Variant) -> bool:
 		if not s["memory"] is Dictionary: return false
 		for rid: Variant in s["memory"]:
 			if not rid is String or not _ledger.room_exists(rid) or not s["memory"][rid] is Dictionary: return false
+		for p: Dictionary in s["ledger"]["plates"].values():
+			if p["tag"]!="carried": continue
+			var room_memory: Dictionary=s["memory"].get(p["room"],{})
+			var defeated: Variant=room_memory.get("defeated",{})
+			if not defeated is Dictionary or defeated.get(p["carrier"],false): return false
+	if s.has("ending") and (not s["ending"] is String or not _ledger.ending_exists(s["ending"])): return false
+	if s["flags"].get("credits",false) and str(s.get("ending","")).is_empty(): return false
+	if s.has("active_ticks"):
+		var t: Variant = s["active_ticks"]
+		if not (t is int or t is float) or not is_finite(float(t)) or t<0 or t>2147483647 or floorf(float(t))!=t: return false
 	return not snapshot_validator.is_valid() or bool(snapshot_validator.call(s))
+
+func _pair_ok(resume: Variant,safe: Variant) -> bool:
+	if not _snapshot_ok(resume) or not _snapshot_ok(safe): return false
+	if int(safe["ledger"]["tick"]) > int(resume["ledger"]["tick"]): return false
+	for flag: String in safe["flags"]:
+		if safe["flags"][flag] and not resume["flags"].get(flag,false): return false
+	return true
 
 func _decode(where: String) -> Dictionary:
 	if not FileAccess.file_exists(where):
@@ -89,7 +106,7 @@ func _decode(where: String) -> Dictionary:
 	var generation: Variant = bundle.get("generation")
 	if not (generation is int or generation is float) or not is_finite(float(generation)) or floorf(float(generation)) != generation or generation < 1 or generation > 2147483647:
 		return _failure("damaged")
-	if not _snapshot_ok(bundle.get("resume")) or not _snapshot_ok(bundle.get("safe")):
+	if not _pair_ok(bundle.get("resume"),bundle.get("safe")):
 		return _failure("damaged")
 	bundle["status"] = "ok"
 	bundle["generation"] = int(generation)
@@ -157,9 +174,9 @@ func save_bundle(resume: Dictionary,safe: Dictionary, interrupt_at: String = "")
 		return _error("Не удалось создать каталог сохранений.")
 	var serial: int = maxi(maxi(_generation,int(live["generation"])),int(previous["generation"]))+1
 	var data: Dictionary = {"generation":serial,"resume":_plain(resume),"safe":_plain(safe)}
-	if not _snapshot_ok(data["resume"]) or not _snapshot_ok(data["safe"]):
+	if not _pair_ok(data["resume"],data["safe"]):
 		return _error("Игра ещё не находится в согласованном состоянии.")
-	var payload: String = JSON.stringify(data)
+	var payload: String = JSON.stringify(data,"",true,true)
 	var envelope: String = JSON.stringify({"version":VERSION,"content_revision":_ledger.content_revision,"payload":payload,"sha256":payload.sha256_text()})
 	var temporary: String = path+".tmp"
 	if interrupt_at == "during-write":

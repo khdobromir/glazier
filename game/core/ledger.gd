@@ -31,6 +31,8 @@ var _fixtures: Dictionary = {}
 var _pass: int = 0
 var _actor_history: Dictionary = {}
 var _active_room: String = ""
+var _known_flags: Dictionary = {}
+var _ending_ids: Dictionary = {}
 
 static func vec(raw: Variant) -> Vector2:
 	if raw is Vector2:
@@ -46,6 +48,15 @@ func new_game(world: Dictionary) -> void:
 	_plates.clear()
 	_rooms.clear()
 	_fixtures.clear()
+	_known_flags.clear()
+	_ending_ids.clear()
+	_known_flags["offered"]=true
+	_known_flags["credits"]=true
+	for a: Dictionary in world.get("abilities",[]): _known_flags[a["id"]]=true
+	for boss: Dictionary in world.get("bosses",[]): _known_flags[boss["id"]]=true
+	for link: Dictionary in world.get("links",[]):
+		for flag: String in link.get("requires",[]): _known_flags[flag]=true
+	for ending: Dictionary in world.get("ending",{}).get("variants",[]): _ending_ids[ending["id"]]=true
 	abilities.clear()
 	heat = MAX_HEAT
 	tick = 0
@@ -63,17 +74,37 @@ func new_game(world: Dictionary) -> void:
 	for room: Dictionary in world["rooms"]:
 		var rid: String = room["id"]
 		_rooms[rid] = room
+		for grant: Dictionary in room.get("grants",[]):
+			if grant.get("flag") is String: _known_flags[grant["flag"]]=true
 		for entry: Dictionary in room.get("stock", []):
 			var id: String = entry["id"]
 			manifest[id] = entry.duplicate(true)
 			_plates[id] = _loc("loose", rid, vec(entry["at"]) + Vector2(0,0.12), "world")
 			_plates[id]["auto_pickup"] = true
 		for f: Dictionary in room.get("features", []):
+			if f.get("kind")=="route_joint": _known_flags[f["id"]]=true
 			if f.has("fixture"):
 				var name: String = str(f["fixture"])
 				if not _fixtures.has(name):
 					_fixtures[name] = {}
 				_fixtures[name][rid] = f["at"]
+	_canonical_order()
+
+# The JSON writer sorts dictionary keys. Match that ordering before the first
+# live tick too, so tied pickups/pass contacts do not choose a different ID on reload.
+func _canonical_order() -> void:
+	var ids: Array = _plates.keys()
+	ids.sort()
+	var ordered: Dictionary = {}
+	for id: String in ids:
+		ordered[id] = _plates[id]
+	_plates = ordered
+
+func flag_exists(flag: String) -> bool:
+	return _known_flags.has(flag)
+
+func ending_exists(ending: String) -> bool:
+	return ending.is_empty() or _ending_ids.has(ending)
 
 func _reject(reason: String) -> bool:
 	last_reason = reason
@@ -159,10 +190,17 @@ func begin_blade(count: int) -> bool:
 		_plates[id] = _slotted("weapon",int(_plates[id]["slot"]))
 	return already + maxi(n,0) > 0
 
-func retract_blade() -> void:
+func retract_blade(max_mass: int = 8,room: String = "",hero: Vector2 = Vector2.ZERO) -> void:
 	for id: String in _plates:
-		if _plates[id]["tag"] == "weapon":
-			_plates[id] = _slotted("body",int(_plates[id]["slot"]))
+		if _plates[id]["tag"] != "weapon": continue
+		var p: Dictionary = _plates[id]
+		if body_count()>=max_mass and _rooms.has(room):
+			# Retraction cannot force a too-large collider into a narrow passage. This is
+			# the same plate, left at the master's feet (not a newly created pickup).
+			_plates[id] = _loc("loose",room,hero+Vector2(0,0.12))
+			_pending.append(_event("plate_moved",id,hero,{"old":"weapon","new":"loose"}))
+		else:
+			_plates[id] = _slotted("body",int(p["slot"]))
 
 func launch(room: String, from: Vector2, aim: Vector2) -> bool:
 	var owned: Array[String] = _body_ids()
@@ -279,7 +317,7 @@ func _nearest_anchor(room: String,p: Vector2,allowed: Array,reach: float) -> Dic
 					distance=d; chosen={"id":socket,"at":xy(at),"kind":"weld_anchor"}
 	return chosen
 
-func _float_pass(room: String, hero: Vector2, hero_box: Rect2, solids: Array[Rect2], actors: Dictionary, expansion_clear: bool,moving: Array[Dictionary]) -> Array[Dictionary]:
+func _float_pass(room: String, hero: Vector2, hero_box: Rect2, solids: Array[Rect2], actors: Dictionary, expansion_clear: bool,moving: Array[Dictionary],max_mass: int) -> Array[Dictionary]:
 	var events: Array[Dictionary] = []
 	for id: String in _plates:
 		var p: Dictionary = _plates[id]
@@ -361,7 +399,7 @@ func _float_pass(room: String, hero: Vector2, hero_box: Rect2, solids: Array[Rec
 			continue
 		if catch_time >= 0.0 and catch_time < float(wall["t"])-0.000001:
 			var slot: int = _free_slot()
-			if slot >= 0 and expansion_clear:
+			if slot >= 0 and expansion_clear and body_count()<max_mass:
 				_plates[id] = _slotted("body",slot)
 				events.append(_event("plate_moved",id,center,{"old":"return","new":"body"}))
 			else:
@@ -390,12 +428,12 @@ func enter_room(room: String) -> void:
 		_active_room = room
 		_actor_history.clear()
 
-func step(room: String,hero: Vector2,hero_box: Rect2,solids: Array[Rect2],actors: Dictionary,expansion_clear: bool = true,moving: Array[Dictionary] = []) -> Array[Dictionary]:
+func step(room: String,hero: Vector2,hero_box: Rect2,solids: Array[Rect2],actors: Dictionary,expansion_clear: bool = true,moving: Array[Dictionary] = [],max_mass: int = 8) -> Array[Dictionary]:
 	enter_room(room)
 	tick += 1
 	invulnerable_ticks = maxi(0,invulnerable_ticks-1)
 	if tick % 6 == 0: heat = mini(MAX_HEAT,heat+1)
-	var events: Array[Dictionary] = _float_pass(room,hero,hero_box,solids,actors,expansion_clear,moving)
+	var events: Array[Dictionary] = _float_pass(room,hero,hero_box,solids,actors,expansion_clear,moving,max_mass)
 	for id: String in _plates:
 		var p: Dictionary = _plates[id]
 		if p.get("room") != room or p["tag"] not in ["loose","collector"]:
@@ -423,13 +461,13 @@ func step(room: String,hero: Vector2,hero_box: Rect2,solids: Array[Rect2],actors
 		if tick < int(p.get("ready",0)):
 			continue
 		var at: Vector2 = vec(p["xy"])
-		if hero_box.grow(0.18).has_point(at) and _free_slot() >= 0 and expansion_clear:
+		if hero_box.grow(0.18).has_point(at) and _free_slot() >= 0 and expansion_clear and body_count()<max_mass and visible(hero_box.get_center(),at,solids):
 			_plates[id] = _slotted("body",_free_slot())
 			events.append(_event("plate_moved",id,at,{"old":p["tag"],"new":"body"}))
 	return events
 
 ## Last hit requests rollback with ledger still valid. Root suppresses door/save on death tick.
-func hit(room: String,hero: Vector2,from: Vector2) -> bool:
+func hit(room: String,hero: Vector2,from: Vector2,max_mass: int = 8) -> bool:
 	if invulnerable_ticks > 0:
 		return true
 	var ids: Array[String] = _body_ids()
@@ -442,7 +480,7 @@ func hit(room: String,hero: Vector2,from: Vector2) -> bool:
 	var p: Dictionary = _loc("loose",room,hero+Vector2(side*0.7,0.14),"player",tick+SOFT_ANNEAL)
 	p["hard_ready"] = tick+HARD_ANNEAL
 	_plates[id] = p
-	retract_blade()
+	retract_blade(max_mass,room,hero)
 	invulnerable_ticks = 42
 	_pending.append(_event("hurt",id,hero,{"from":from,"old":"body","new":"loose"}))
 	return true
@@ -459,17 +497,19 @@ func _near(id: String,room: String,hero: Vector2,reach: float = REACH) -> bool:
 	var p: Variant = _local_point(id,room)
 	return p != null and hero.distance_to(p) <= reach
 
-func gather(id: String,room: String,hero: Vector2,clear: bool = true) -> bool:
+func gather(id: String,room: String,hero: Vector2,clear: bool = true,solids: Array[Rect2] = []) -> bool:
 	if not _plates.has(id) or not clear or _free_slot() < 0 or not _near(id,room,hero):
 		return _reject("Нет свободного места или пластина далеко")
 	var p: Dictionary = _plates[id]
 	if p["tag"] not in RECOVERABLE+["fixture"] or tick < int(p.get("ready",0)):
 		return _reject("Материал ещё закреплён или не остыл")
+	if not visible(hero+Vector2(0,0.6),_local_point(id,room),solids):
+		return _reject("Пластина за преградой")
 	_plates[id] = _slotted("body",_free_slot())
 	_pending.append(_event("plate_moved",id,hero,{"old":p["tag"],"new":"body"}))
 	return true
 
-func swap(incoming: String,outgoing: String,room: String,hero: Vector2,clear: bool = true) -> bool:
+func swap(incoming: String,outgoing: String,room: String,hero: Vector2,clear: bool = true,solids: Array[Rect2] = []) -> bool:
 	if incoming == outgoing or not _plates.has(incoming) or not _plates.has(outgoing) or not clear or not _near(incoming,room,hero):
 		return _reject("Обмен недоступен")
 	var src: Dictionary = _plates[incoming]
@@ -477,6 +517,8 @@ func swap(incoming: String,outgoing: String,room: String,hero: Vector2,clear: bo
 	if out["tag"] != "body" or src["tag"] not in RECOVERABLE+["fixture"] or tick < int(src.get("ready",0)):
 		return _reject("Нужна свободная или предложенная пластина")
 	var at: Vector2 = _local_point(incoming,room)
+	if not visible(hero+Vector2(0,0.6),at,solids):
+		return _reject("Обмен через преграду невозможен")
 	var dropped: Dictionary = _loc("loose",room,at,"world")
 	if src["tag"] == "fixture":
 		dropped = _loc("fixture",src["room"],vec(src["xy"]),"world")
@@ -519,6 +561,7 @@ func carry(id: String,room: String,carrier: String,at: Vector2) -> bool:
 	cargo["carrier"] = carrier
 	cargo["mode"] = "held"
 	cargo["hard_ready"] = int(p.get("hard_ready",0))
+	cargo["auto_pickup"] = bool(p.get("auto_pickup",false))
 	_plates[id] = cargo
 	return true
 
@@ -528,6 +571,7 @@ func release_carried(id: String,room: String,at: Vector2) -> bool:
 	var p: Dictionary = _plates[id]
 	var r: Dictionary = _loc("loose",room,at,p["claim"],int(p.get("ready",0)))
 	r["hard_ready"] = int(p.get("hard_ready",0))
+	r["auto_pickup"] = bool(p.get("auto_pickup",false))
 	_plates[id] = r
 	return true
 
@@ -671,6 +715,7 @@ func settle_room(room: String,collector: Vector2) -> void:
 		if p.get("room") == room and p["tag"] in ["flight","return","carried"]:
 			var n: Dictionary = _loc("collector",room,collector+Vector2(0,0.12),p["claim"],int(p.get("ready",0)))
 			n["hard_ready"] = int(p.get("hard_ready",0))
+			n["auto_pickup"] = bool(p.get("auto_pickup",false))
 			_plates[id] = n
 	_actor_history.clear()
 
@@ -717,7 +762,7 @@ func _carrier_known(room: String,carrier: String) -> bool:
 	for a: Dictionary in owner.get("encounters",[]):
 		if carrier == a["id"] or (a["enemy"] == "singers" and carrier == str(a["id"])+".echo"):
 			return true
-	return owner.get("boss") != null and carrier in [room+".boss",room+".boss.echo"]
+	return owner.get("boss") != null and (carrier==room+".boss" or (owner.get("boss")=="choir" and carrier==room+".boss.echo"))
 
 func _whole(value: Variant,lo: int,hi: int) -> bool:
 	return (value is int or value is float) and is_finite(float(value)) and float(value)==floorf(float(value)) and float(value)>=lo and float(value)<=hi
@@ -797,7 +842,7 @@ func validate_snapshot(s: Variant) -> bool:
 				for h: Variant in rec["hit"]:
 					if not h is String or hits.has(h) or (not _carrier_known(rid,h) and not _anchor_exists(rid,h)): return false
 					hits[h] = true
-		if tag == "carried" and (not rec.get("carrier") is String or not _carrier_known(rid,rec["carrier"]) or rec.get("mode") not in ["held","embedded"]): return false
+		if tag == "carried" and (rid!=s["room"] or not rec.get("carrier") is String or not _carrier_known(rid,rec["carrier"]) or rec.get("mode") not in ["held","embedded"]): return false
 		if tag in ["lodged","support","fixture"]:
 			if not rec.get("anchor") is String: return false
 			var anchor: String = rec["anchor"]
@@ -836,6 +881,12 @@ func restore(s: Dictionary) -> bool:
 	for k: String in s["abilities"]:
 		abilities[k] = true
 	_plates = s["plates"].duplicate(true)
+	_canonical_order()
+	for rec: Dictionary in _plates.values():
+		for key: String in ["slot","ready","hard_ready","warm_until","ignore_until","pass"]:
+			if rec.has(key): rec[key] = int(rec[key])
+		for key: String in ["xy","velocity"]:
+			if rec.has(key): rec[key] = xy(vec(rec[key]))
 	_actor_history.clear()
 	_pending.clear()
 	return true
