@@ -1,0 +1,56 @@
+{
+  "defeated": true,
+  "event_counts": {
+    "ability": 1,
+    "blocked": 28,
+    "boss_defeated": 1,
+    "boss_phase": 1,
+    "carrier_drop": 2,
+    "checkpoint": 4,
+    "cut": 1,
+    "enemy_defeated": 1,
+    "enemy_hit": 11,
+    "hero_hit": 6,
+    "hurt": 5,
+    "joint_opened": 1,
+    "jump": 13,
+    "land": 24,
+    "notice": 2,
+    "plate_hit": 21,
+    "plate_moved": 60,
+    "reflect": 9,
+    "room_entered": 6,
+    "saved": 9,
+    "strike": 27,
+    "telegraph": 5
+  },
+  "frames": 1891,
+  "report": {
+    "approach": {
+      "frames": 888832,
+      "mono_loss_db": -0.138040000503759,
+      "mono_rms_dbfs": -19.5840498444288,
+      "peak_dbfs": -5.36718876605183,
+      "rms_dbfs": -19.4460098439251
+    },
+    "boss_music_off": {
+      "frames": 200704,
+      "mono_loss_db": -0.232048299810223,
+      "mono_rms_dbfs": -17.4245316828598,
+      "peak_dbfs": -0.99999796646024,
+      "rms_dbfs": -17.1924833830496
+    },
+    "boss_music_on": {
+      "frames": 274432,
+      "mono_loss_db": -0.293255512574097,
+      "mono_rms_dbfs": -16.0856176082507,
+      "peak_dbfs": -0.999996804679223,
+      "rms_dbfs": -15.7923620956766
+    }
+  },
+  "room": "court.weighbridge",
+  "schema": 1,
+  "source": "Input-only campaign report tide-first, no gift, first boss portion. Replayed on Godot v4.8.stable.official.6b1d9928d, Dummy audio renderer, actual main/session event handlers and capture of Master PCM; not listening on physical output or full runtime performance measurement.",
+  "master_limiter_ceiling_db": -1.0,
+  "effects_bus_gain_db": -2.5
+}

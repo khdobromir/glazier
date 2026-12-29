@@ -60,7 +60,7 @@
   },
   "mix": {
     "music_db": -2.0,
-    "effects_db": 0.0,
+    "effects_db": -2.5,
     "ambience_db": -4.0,
     "crossfade_ms": 850,
     "encounter_fade_ms": 600,

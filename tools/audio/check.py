@@ -65,11 +65,11 @@ def fixture(bank,music=True,mono=False):
         if trim is not None:num=min(num,round(trim*SR))
         mix[start:start+num]+=data[:num]*10**(level/20)
     if music:
-        add(bank["bosses"]["gardener"]["base"],0,-2)
-        add(bank["bosses"]["gardener"]["pressure"],0,-2)
-    add(bank["regions"]["garden"]["ambience"],0,-4)
+        add(bank["bosses"]["gardener"]["base"],0,bank["mix"]["music_db"])
+        add(bank["bosses"]["gardener"]["pressure"],0,bank["mix"]["music_db"])
+    add(bank["regions"]["garden"]["ambience"],0,bank["mix"]["ambience_db"])
     for i in range(58):
-        at=.2+.395*i;add(bank["sfx"]["step_mid"]["files"][i%4],at,-14)
+        at=.2+.395*i;add(bank["sfx"]["step_mid"]["files"][i%4],at,bank["sfx"]["step_mid"]["gain_db"]+bank["mix"]["effects_db"])
     marks=[("launch",.73),("lodge",1.01),("weld",1.25),("jump",1.98),("land",2.57),
            ("telegraph",2.74),("lunge",3.06),("recall",3.34),("cut",3.53),("hit",3.53),("catch",3.65),
            ("hurt",4.03),("shatter",4.06),("strain",4.47),("crack_lr",4.69),("impact_thick",5.04),
@@ -77,7 +77,7 @@ def fixture(bank,music=True,mono=False):
     for k in range(3):
         for name,at in marks:
             if name=="cut":name="split"
-            e=bank["sfx"][name];add(e["files"][k%len(e["files"])],at+k*7.1,e["gain_db"])
+            e=bank["sfx"][name];add(e["files"][k%len(e["files"])],at+k*7.1,e["gain_db"]+bank["mix"]["effects_db"])
     return mix.mean(axis=1) if mono else mix
 
 def all_stats(audition):

@@ -10,20 +10,20 @@
   "total_bytes": 19446367,
   "test_mix": {
     "muted_music_stereo": {
-      "peak_dbfs": -4.718,
-      "rms_dbfs": -20.132
+      "peak_dbfs": -7.162,
+      "rms_dbfs": -22.597
     },
     "muted_music_mono": {
-      "peak_dbfs": -5.374,
-      "rms_dbfs": -20.186
+      "peak_dbfs": -7.796,
+      "rms_dbfs": -22.656
     },
     "music_stereo": {
-      "peak_dbfs": -3.212,
-      "rms_dbfs": -16.353
+      "peak_dbfs": -4.296,
+      "rms_dbfs": -17.227
     },
     "music_mono": {
-      "peak_dbfs": -3.856,
-      "rms_dbfs": -16.45
+      "peak_dbfs": -5.012,
+      "rms_dbfs": -17.336
     }
   },
   "files": {

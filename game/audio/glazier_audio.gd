@@ -16,6 +16,9 @@ const ALIASES := {
     "checkpoint":"kiln", "ability":"unlock", "boss_defeated":"boss_break",
     "player_jump":"jump", "player_land":"land", "player_dash":"dash",
     "recalled":"recall", "caught":"catch", "launched":"launch", "lodged":"lodge",
+    "enemy_hit":"hit","enemy_defeated":"chip","reflect":"parry","deflect":"parry",
+    "conducted":"heat","flow_reversed":"hinge","joint_opened":"split","joint_latched":"split",
+    "carrier_take":"tool","carrier_drop":"chip","boss_phase":"boss_break",
 }
 const CRUCIAL := ["telegraph","hurt","death","signature","unlock","boss_break","weld","transfer"]
 const UI_EVENTS := ["ui_move","ui_accept","ui_back"]
@@ -30,6 +33,11 @@ class Deck:
 
 var _bank: Dictionary
 var _voices: Dictionary = {}
+var _materials: Dictionary = {}
+const GLASS_PITCH := {"amber":1.0,"copper":.94,"emerald":1.018,"green":1.018,
+    "cobalt":.96,"opal":.97,"ruby":1.045,"garnet":1.035,"amethyst":1.015,"pearl":.95,"white":.95}
+var _body_timbre := 1.0
+var _boss_pressure_floor := 0.0
 var _region_keys: Dictionary = {}
 var _sfx_cache: Dictionary = {}
 var _next_variant: Dictionary = {}
@@ -90,6 +98,8 @@ func _ready() -> void:
     set_volumes(_user_music,_user_effects,_user_ambience)
 
 func _remember_plate(plate: Dictionary) -> void:
+    if plate.has("id"):
+        _materials[String(plate["id"])] = String(plate.get("glass","amber"))
     if plate.has("id") and plate.has("voiceIndex"):
         _voices[String(plate["id"])] = clampi(int(plate["voiceIndex"]),0,7)
     elif plate.has("id") and plate.has("voice"):
@@ -248,6 +258,7 @@ func set_region(region: String) -> void:
         return
     _region = key
     _boss = ""
+    _boss_pressure_floor = 0.0
     _combat = 0.0
     _mode = "game"
     _quiet = 0.0
@@ -263,6 +274,7 @@ func set_combat(intensity: float, boss: String = "") -> void:
         boss = ""
     _combat = clampf(intensity,0,1)
     if boss != _boss:
+        _boss_pressure_floor = 0.0
         _boss = boss
         _ensure_region_audio()
 
@@ -270,6 +282,7 @@ func _oneshot(key: String) -> void:
     if not _ready_ok or _mode == key:
         return
     _mode = key
+    _boss_pressure_floor = 0.0
     _boss = ""
     _combat = 0.0
     _quiet = 0.0
@@ -328,7 +341,8 @@ func _process(delta: float) -> void:
         d.gain = move_toward(d.gain,d.target,delta/fade)
         d.player.volume_db = linear_to_db(maxf(0.0001,d.gain*_duck))
         if d.pair != null:
-            d.pressure = move_toward(d.pressure,_combat if d.target>0 else 0.0,delta/pressure_fade)
+            var desired := maxf(_combat,_boss_pressure_floor) if d.target>0 else 0.0
+            d.pressure = move_toward(d.pressure,desired,delta/pressure_fade)
             d.pair.set_sync_stream_volume(1,linear_to_db(maxf(.0001,d.pressure)))
         if is_zero_approx(d.gain) and d.target==0:
             _clear_deck(d)
@@ -357,8 +371,22 @@ func _choose_voice(priority: int) -> int:
             fallback=i
     return fallback
 
+func set_body_profile(body: Array) -> void:
+    # Gentle timbral shift, preserving the timing and absolute interval of persistent voices.
+    if body.is_empty():
+        _body_timbre = 1.0
+        return
+    var acc := 0.0
+    var count := 0
+    for p: Dictionary in body:
+        if p.get("kind","body")!="body":continue
+        acc += float(GLASS_PITCH.get(String(p.get("glass","amber")),1.0))
+        count += 1
+    _body_timbre = acc/maxi(1,count) if count>0 else 1.0
+
 func event(kind: String, world_x: float, hero_x: float, plate_id: String = "") -> void:
     if not _ready_ok or _focus_lost: return
+    if kind=="boss_phase" and not _boss.is_empty():_boss_pressure_floor=1.0
     kind = ALIASES.get(kind,kind)
     if not _bank["sfx"].has(kind): return
     if _paused and not kind in UI_EVENTS: return
@@ -393,6 +421,10 @@ func event(kind: String, world_x: float, hero_x: float, plate_id: String = "") -
         player.bus = PAN_BUSES[pan]
         if kind in ["lunge","dash","land"] and _bank["sfx"][kind]["files"].size()>1:
             player.pitch_scale = [1.0,0.97,1.035][variant%3]
+        if kind.begins_with("step_") or kind in ["lunge","dash","land","draw"]:
+            player.pitch_scale *= _body_timbre
+        elif kind in ["launch","lodge","recall","catch","impact_thin","impact_thick"] and _materials.has(plate_id):
+            player.pitch_scale *= float(GLASS_PITCH.get(_materials[plate_id],1.0))
     player.volume_db = float(entry["gain_db"])
     _pool_priority[index] = important
     _serial += 1
@@ -409,6 +441,8 @@ func reset_session() -> void:
     for d in _music_decks+_air_decks: _clear_deck(d)
     _region = ""
     _boss = ""
+    _boss_pressure_floor = 0.0
+    _body_timbre = 1.0
     _mode = "idle"
     _combat = 0.0
     _paused = false

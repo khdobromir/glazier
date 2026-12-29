@@ -2,6 +2,7 @@ class_name GlazierUI
 extends CanvasLayer
 ## UI holds transient presentation only. Every persistent decision is emitted to the game.
 signal action(name: String, data: Variant)
+signal cue(name: String)
 
 const INK := Color("#07191f")
 const GLASS := Color("#b2e3dc")
@@ -14,7 +15,7 @@ const ACTIONS := [
     ["drop","Спуск"],["dash","Манёвр"],["attack","Удар / вытяжка"],
     ["fire","Отделить пластину"],["recall","Возврат"],["pulse","Жар"],
     ["interact","Взаимодействие"],["transfer","Перенос пламени"],["release","Снять спайку"],
-    ["look_up","Взгляд вверх"],["look_down","Взгляд вниз"],["map","Карта"],["pause","Пауза"]
+    ["cycle_slot","Следующая пластина"],["look_up","Взгляд вверх"],["look_down","Взгляд вниз"],["map","Карта"],["pause","Пауза"]
 ]
 const ABILITY_NAMES := {"return_cut":"Обратный рез","weld":"Спайка","draw":"Вытяжка",
     "conduct":"Жар по стеклу","transfer":"Перенос пламени"}
@@ -106,6 +107,10 @@ class Leadwork extends Control:
         draw_line(Vector2(w*.04,h*.94),Vector2(w*.96,h*.94),Color(0.58,0.53,0.38,.42),2,true)
 
 class Chart extends Control:
+    signal room_selected(room: Dictionary)
+    var selected := ""
+    var _rects: Dictionary = {}
+    var _shown_rooms: Dictionary = {}
     var world: Dictionary
     var visited: Array
     var current: String
@@ -115,6 +120,8 @@ class Chart extends Control:
     var visible_ids: Dictionary = {}
     func configure(w: Dictionary,v: Array,c: String,p: Array,f: Dictionary,style: Font) -> void:
         world=w;visited=v;current=c;plates=p;flags=f;font=style
+        selected=current
+        focus_mode=Control.FOCUS_ALL
         visible_ids.clear()
         for id: String in visited: visible_ids[id]=true
         visible_ids[current]=true
@@ -125,7 +132,7 @@ class Chart extends Control:
         var edges: Array=world.get("links",[])
         for r: Dictionary in world.get("rooms",[]):
             rooms[r["id"]]=r
-            if visible_ids.has(r["id"]): coords[r["id"]]=Vector2(float(r["map"][0]),float(r["map"][1]))
+            if visible_ids.has(r["id"]): coords[r["id"]]=Vector2(float(r["map"][0]),-float(r["map"][1]))
         if coords.is_empty(): return
         var lo:=Vector2(100000,100000)
         var hi:=-lo
@@ -143,11 +150,13 @@ class Chart extends Control:
                 var known: String=a if coords.has(a) else b
                 var other: String=b if known==a else a
                 var m: Array=rooms[other]["map"]
-                var direction: Vector2=(Vector2(m[0],m[1])-coords[known]).normalized()
+                var direction: Vector2=(Vector2(m[0],-float(m[1]))-coords[known]).normalized()
                 if direction.length()<.01:continue
-                var st: Vector2=origin+coords[known]*step
-                var fin:=st+direction*step*.33
-                draw_dashed_line(st,fin,Color("#d0ad75"),1.7,4.0)
+                var center: Vector2=origin+coords[known]*step
+                var boundary:=step*minf(.35/maxf(absf(direction.x),.0001),.225/maxf(absf(direction.y),.0001))
+                var st:=center+direction*(boundary+3.0)
+                var fin:=center+direction*(boundary+step*.25)
+                draw_dashed_line(st,fin,Color("#d0ad75"),2.0,4.0)
                 draw_circle(fin,3,Color("#d0ad75"),false,1,true)
         var region_color: Dictionary={"court":Color("#c79d62"),"garden":Color("#6ab599"),
           "tide":Color("#668ed0"),"choir":Color("#ac718d"),"cathedral":Color("#ac718d"),"white":Color("#d2d7cd")}
@@ -156,6 +165,8 @@ class Chart extends Control:
             var at: Vector2=origin+coords[id]*step
             var dims:=Vector2(step*.70,step*.45)
             var rc:=Rect2(at-dims/2,dims)
+            _rects[id]=rc
+            _shown_rooms[id]=room
             var ink: Color=region_color.get(room.get("region"),Color("#98b7bb"))
             draw_rect(rc,ink.darkened(.68))
             draw_rect(rc,ink if id!=current else Color("#fff2bd"),false,2.0 if id!=current else 3.2)
@@ -163,7 +174,8 @@ class Chart extends Control:
                 draw_circle(at,5.5,Color("#e0c185"),true,-1,true)
             if id==current:
                 draw_circle(at,4.2,Color("#fff7e2"),true,-1,true)
-                draw_string(font,at+Vector2(-dims.x*.45,-dims.y*.5-5),String(room.get("name",id)),HORIZONTAL_ALIGNMENT_LEFT,-1,18,Color("#f5e1b5"))
+            if id==selected:
+                draw_rect(rc.grow(5),Color("#fff1be"),false,1.8,true)
             var owned:=0
             var support:=0
             for p: Variant in plates:
@@ -175,6 +187,36 @@ class Chart extends Control:
                 elif p.get("claim","player")=="player" and kind in ["loose","lodged","collector","fixture"]:owned+=1
             if owned>0:draw_circle(at+Vector2(dims.x*.32,-dims.y*.29),3.7,Color("#f4c578"),true,-1,true)
             if support>0:draw_line(at+Vector2(-6,dims.y*.29),at+Vector2(6,dims.y*.29),Color("#9de0c9"),2.5,true)
+
+    func _select_room(id: String) -> void:
+        if not _shown_rooms.has(id):return
+        selected=id
+        room_selected.emit(_shown_rooms[id])
+        queue_redraw()
+
+    func _gui_input(e: InputEvent) -> void:
+        if e is InputEventMouseButton and e.pressed and e.button_index==MOUSE_BUTTON_LEFT:
+            for id: String in _rects:
+                var r: Rect2=_rects[id]
+                if r.grow(4).has_point(e.position):
+                    _select_room(id);grab_focus();accept_event();return
+        var direction:=Vector2.ZERO
+        if e.is_action_pressed("ui_left"):direction=Vector2.LEFT
+        elif e.is_action_pressed("ui_right"):direction=Vector2.RIGHT
+        elif e.is_action_pressed("ui_up"):direction=Vector2.UP
+        elif e.is_action_pressed("ui_down"):direction=Vector2.DOWN
+        if direction==Vector2.ZERO or not _rects.has(selected):return
+        var origin:Vector2=_rects[selected].get_center()
+        var winner:=""
+        var best:=1.e20
+        for id: String in _rects:
+            if id==selected:continue
+            var delta:Vector2=_rects[id].get_center()-origin
+            var alignment:=delta.normalized().dot(direction)
+            if alignment<.25:continue
+            var metric:=delta.length()/(alignment*alignment)
+            if metric<best:best=metric;winner=id
+        if not winner.is_empty():_select_room(winner);accept_event()
 
 var _root: Control
 var _hud: Control
@@ -196,6 +238,7 @@ var _can_continue:=false
 var _remapping: String=""
 var _remap_button: Button
 var _toast_time:=0.0
+var _toast_scope:=""
 var _map_chart: Chart
 var _style: Theme
 
@@ -271,7 +314,8 @@ func _btn(text: String,parent: Node,cb: Callable) -> Button:
     var b:=Button.new()
     b.text=text
     b.custom_minimum_size=Vector2(0,55)
-    b.pressed.connect(cb)
+    b.pressed.connect(func():cue.emit("ui_accept");cb.call())
+    b.focus_entered.connect(func():cue.emit("ui_move"))
     parent.add_child(b)
     return b
 
@@ -309,7 +353,7 @@ func _make_hud() -> void:
     row.add_child(column)
     _heat_label=_label("8 / 8   ·   ЖАР 100",23,GOLD)
     column.add_child(_heat_label)
-    _detail_label=_label("ЦЕЛОСТНОСТЬ  ·  КОНТУР",15,DIM)
+    _detail_label=_label("ЦЕЛОСТНОСТЬ  ·  КОНТУР",18,DIM)
     column.add_child(_detail_label)
     _room_label=_label("",25,WHITE)
     _room_label.set_anchors_and_offsets_preset(Control.PRESET_TOP_RIGHT)
@@ -340,6 +384,7 @@ func _clear_overlay() -> void:
         child.queue_free()
     _remapping=""
     _remap_button=null
+    if is_instance_valid(_toast):_toast.visible=(_toast_scope==_screen)
 
 func _frame(menu_backdrop: bool=false, width: float=600, height: float=0) -> VBoxContainer:
     _clear_overlay()
@@ -429,6 +474,7 @@ func is_blocking() -> bool:
 func back() -> bool:
     ## Return true if a dialog handled a cancel/back edge; root can otherwise toggle pause.
     if not _remapping.is_empty():
+        cue.emit("ui_back")
         if is_instance_valid(_remap_button):_remap_button.text=_binding_name(_remapping)
         _remapping=""
         return true
@@ -440,6 +486,7 @@ func back() -> bool:
         "map":_emit("close_map")
         "pause":_emit("resume")
         _:return false
+    cue.emit("ui_back")
     return true
 
 func set_settings(settings: Dictionary) -> void:
@@ -586,9 +633,18 @@ func show_map(world: Dictionary, visited: Array, current: String, plates: Array,
     _map_chart.size_flags_vertical=Control.SIZE_EXPAND_FILL
     col.add_child(_map_chart)
     _map_chart.configure(world,visited,current,plates,flags,_style.default_font if _style.default_font!=null else ThemeDB.fallback_font)
-    col.add_child(_label("◇  текущая комната    ·    ●  пластина / печь    ·    ━  опора     ·     - -  видимый выход",21,DIM,true))
+    var room_title:=_label("",23,GOLD,true)
+    col.add_child(room_title)
+    _map_chart.room_selected.connect(func(r:Dictionary):
+        room_title.text=String(r.get("name",r.get("id",""))) + ("  ·  Печь" if r.has("checkpoint") else "") + ("  ·  Вы здесь" if r.get("id")==current else ""))
+    for r:Dictionary in world.get("rooms",[]):
+        if r.get("id")==current:
+            room_title.text=String(r.get("name",current))+"  ·  Вы здесь"
+            break
+    col.add_child(_label("Стрелки / крестовина: места  ·  ●  пластина / печь  ·  ━  опора  ·  - -  видимый выход",21,DIM,true))
     var close:=_btn("Закрыть карту",col,func():_emit("close_map"))
-    _focus_later(close)
+    _focus_later(_map_chart)
+    _map_chart.focus_next=close.get_path()
 
 func show_message(text: String, seconds: float=3.0) -> void:
     if not is_instance_valid(_toast):return
@@ -599,6 +655,8 @@ func show_message(text: String, seconds: float=3.0) -> void:
         _toast.set_anchors_and_offsets_preset(Control.PRESET_CENTER_BOTTOM)
         _toast.offset_top=-124;_toast.offset_bottom=-26
     _toast.offset_left=-620;_toast.offset_right=620
+    _toast_scope=_screen
+    _toast.visible=true
     _toast.text=text
     _toast_time=maxf(seconds,.05)
     _toast.modulate.a=1.0
@@ -647,6 +705,7 @@ func show_credits(lines: Array) -> void:
 
 func _process(delta: float) -> void:
     if _toast_time>0 and is_instance_valid(_toast):
+        _toast.visible=(_toast_scope==_screen)
         _toast_time=maxf(0,_toast_time-delta)
         _toast.modulate.a=minf(1.0,_toast_time*3)
         if _toast_time<=0:_toast.text=""

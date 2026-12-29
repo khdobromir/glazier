@@ -27,7 +27,7 @@ def make():
         sfx[n]={"files":files,"gain_db":db,"cooldown_ms":ms}
     return {"schema":1,"sample_rate":32000,"regions":regions,"bosses":bosses,
             "oneshots":{"intro":"music/intro.ogg","ending":"music/ending.ogg"},
-            "mix":{"music_db":-2.0,"effects_db":0.0,"ambience_db":-4.0,
+            "mix":{"music_db":-2.0,"effects_db":-2.5,"ambience_db":-4.0,
                    "crossfade_ms":850,"encounter_fade_ms":600,"pause_music_db":-13.0,
                    "fracture_quiet_ms":630,"postdeath_quiet_ms":950},
             "sfx":sfx}

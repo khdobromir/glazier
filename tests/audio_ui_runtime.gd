@@ -85,10 +85,16 @@ func _test() -> void:
     await create_timer(.25).timeout
     check(ui._toast.text=="","toast expiry")
     var world: Dictionary=JSON.parse_string(FileAccess.get_file_as_string("res://design/world.json"))
+    ui.show_message("Старая игровая подсказка",10.0)
     ui.show_map(world,["court.hearth","court.bench"],"court.hearth",[],{})
     await process_frame
     await process_frame
     check(ui._map_chart.visible_ids.size()==2,"map fog only visited")
+    check(not ui._toast.visible,"gameplay toast cannot obscure map heading")
+    # Chart input navigates in actual screen coordinates; browser/device not required.
+    var nav:=InputEventKey.new();nav.physical_keycode=KEY_RIGHT;nav.keycode=KEY_RIGHT;nav.pressed=true
+    ui._map_chart._gui_input(nav)
+    check(ui._map_chart.selected=="court.bench","explored room map selection")
     check_fits(ui,"map")
     check(ui.back() and decisions.back()[0]=="close_map","map back signal")
     ui.show_credits(["Пластина ложится в верхнюю петлю.","Работа закончена."])
