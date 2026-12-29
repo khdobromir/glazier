@@ -280,5 +280,35 @@
   "lift": -0.36,
   "tall": 0.91,
   "shaft": -0.04
+ },
+ "court.streetpress": {
+  "shift": -0.74,
+  "lift": 0.13,
+  "tall": 1.26,
+  "shaft": -0.14
+ },
+ "garden.growth": {
+  "shift": 1.26,
+  "lift": -0.56,
+  "tall": 0.94,
+  "shaft": 0.12
+ },
+ "tide.breakwater": {
+  "shift": -1.23,
+  "lift": 0.64,
+  "tall": 0.88,
+  "shaft": -0.13
+ },
+ "choir.archive": {
+  "shift": 0.75,
+  "lift": -0.29,
+  "tall": 1.12,
+  "shaft": 0.16
+ },
+ "white.lantern": {
+  "shift": -0.46,
+  "lift": -0.12,
+  "tall": 0.86,
+  "shaft": -0.11
  }
 }

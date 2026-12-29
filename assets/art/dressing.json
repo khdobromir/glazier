@@ -599,6 +599,86 @@
         "z": -2.62,
         "scale": 1.03
       }
+    ],
+    "court.streetpress": [
+      {
+        "prop": "bellows",
+        "x": 0.25,
+        "yOffset": 0,
+        "z": -2.6,
+        "scale": 1.58
+      },
+      {
+        "prop": "basket",
+        "x": 0.78,
+        "yOffset": 0,
+        "z": -2.95,
+        "scale": 1.14
+      }
+    ],
+    "garden.growth": [
+      {
+        "prop": "graft",
+        "x": 0.34,
+        "yOffset": 0,
+        "z": -2.6,
+        "scale": 1.37
+      },
+      {
+        "prop": "trellis",
+        "x": 0.73,
+        "yOffset": 0,
+        "z": -2.95,
+        "scale": 1.26
+      }
+    ],
+    "tide.breakwater": [
+      {
+        "prop": "trough",
+        "x": 0.28,
+        "yOffset": 0,
+        "z": -2.6,
+        "scale": 1.24
+      },
+      {
+        "prop": "anchor",
+        "x": 0.78,
+        "yOffset": 0,
+        "z": -2.95,
+        "scale": 1.42
+      }
+    ],
+    "choir.archive": [
+      {
+        "prop": "pipebank",
+        "x": 0.29,
+        "yOffset": 0,
+        "z": -2.6,
+        "scale": 1.31
+      },
+      {
+        "prop": "stops",
+        "x": 0.78,
+        "yOffset": 0,
+        "z": -2.95,
+        "scale": 1.09
+      }
+    ],
+    "white.lantern": [
+      {
+        "prop": "lamp",
+        "x": 0.31,
+        "yOffset": 0,
+        "z": -2.6,
+        "scale": 1.46
+      },
+      {
+        "prop": "rack",
+        "x": 0.73,
+        "yOffset": 0,
+        "z": -2.95,
+        "scale": 1.18
+      }
     ]
   }
 }
