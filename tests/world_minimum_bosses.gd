@@ -10,10 +10,11 @@ var index:=0
 var nonce:int=0
 func _initialize()->void:
 	w=R.load_world();nonce=Time.get_ticks_usec() ^ int(Time.get_unix_time_from_system()*1000000.0)
-	var retreats=0
+	var retreats=0;var forced_retries=0
 	for room in w.rooms:
 		if room.boss==null:continue
 		if exhausted_retreat(room):retreats+=1
+		if forced_retry(room):forced_retries+=1
 		for style:String in ["return","melee"]:
 			var result=trial(room,style)
 			output.append(result)
@@ -25,7 +26,12 @@ func _initialize()->void:
 			if q.boss==room.boss and q.win:succeeded+=1;break
 	print("One-pane arrival with finite stock: ",succeeded," / 6 distinct arenas won by ordinary inputs.")
 	print("Exhausted stock, no local glass, normal input retreat: ",retreats," / 6")
-	quit(0 if succeeded==6 and retreats==6 else 1)
+	var all_valid=true
+	for record in output:
+		if record.arrival!=1 or record.max_mass>3 or not record.retry_ok:all_valid=false
+		if record.style=="return" and (not record.win or record.phase2<1 or record.stock_taken.size()!=2):all_valid=false
+	print("Deliberately accepted attack with no spare pane, exact rollback: ",forced_retries," / 6")
+	quit(0 if succeeded==6 and retreats==6 and forced_retries==6 and all_valid else 1)
 
 func fixture(room:Dictionary)->GlazierSession:
 	index+=1
@@ -193,4 +199,33 @@ func exhausted_retreat(room:Dictionary)->bool:
 			print(room.boss," depleted retreat -> ",s.room_id,", ",ok)
 			return ok
 	print(room.boss," depleted retreat blocked near ",s.player.pos)
+	return false
+
+func forced_retry(room:Dictionary)->bool:
+	var s=fixture(room)
+	var snap=s.ledger.snapshot()
+	for p in room.stock:
+		snap.plates[p.id]={"tag":"loose","room":"court.hearth","xy":[4.5,.12],"claim":"player","ready":0}
+	if not s.ledger.restore(snap):return false
+	s.checkpoint();s.drain()
+	var original=s.ledger.snapshot()
+	var original_actors=s.chamber.view().actors
+	for tick in 1600:
+		var actor={}
+		for a in s.chamber.view().actors:
+			if a.boss and not a.echo:actor=a;break
+		if actor.is_empty():return false
+		var distance:float=actor.pos.x-s.player.pos.x
+		var speed=signf(distance) if absf(distance)>.65 else 0.
+		# Deliberately walk into the committed attack, rather than call hurt
+		# or death directly. The first actual accepted hit should restore.
+		s.tick({"move":speed,"aim":(actor.pos-s.player.pos).normalized()})
+		for e in s.drain():
+			if e.kind!="died":continue
+			var restored=(s.ledger.snapshot()==original and s.ledger.body_count()==1
+				and s.player.pos.is_equal_approx(R._v(room.checkpoint))
+				and s.chamber.view().actors==original_actors and not s.flags.get(room.boss,false))
+			print(room.boss," forced retry restored all original records: ",restored)
+			return restored
+	print(room.boss," forced retry couldn't provoke actual death")
 	return false

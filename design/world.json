@@ -1717,6 +1717,19 @@
           ],
           "width": 2.1,
           "periodSeconds": 5.2
+        },
+        {
+          "id": "court.basket.to.court.streetpress.joint",
+          "kind": "route_joint",
+          "at": [
+            18.4,
+            0
+          ],
+          "action": "draw",
+          "link": "court.basket.to.court.streetpress",
+          "geometry": "cable",
+          "reset": "latched",
+          "text": "Кольцо держит грузовой стол. Подтянись: откроется боковой затвор."
         }
       ],
       "encounters": [],
@@ -3077,6 +3090,19 @@
             0.55
           ],
           "text": "Ширину сняли с трёх оставшихся пластин. С полным корпусом иди по верху."
+        },
+        {
+          "id": "garden.herbarium.to.garden.growth.joint",
+          "kind": "route_joint",
+          "at": [
+            18.7,
+            0
+          ],
+          "action": "weld_draw",
+          "link": "garden.herbarium.to.garden.growth",
+          "geometry": "confluence",
+          "reset": "latched",
+          "text": "Ступень под кольцом оставлена нарочно. Спаяй губку, затем подтянись."
         }
       ],
       "encounters": [],
@@ -4252,6 +4278,19 @@
             0.15
           ],
           "text": "Ширину сняли с трёх оставшихся пластин. С полным корпусом иди по верху."
+        },
+        {
+          "id": "tide.laundry.to.tide.breakwater.joint",
+          "kind": "route_joint",
+          "at": [
+            16.7,
+            0.25
+          ],
+          "action": "conduct",
+          "link": "tide.laundry.to.tide.breakwater",
+          "geometry": "hot_seam",
+          "reset": "latched",
+          "text": "Размягчённая насечка отпустила заросший засов."
         }
       ],
       "encounters": [],
@@ -5411,6 +5450,19 @@
           "geometry": "hot_seam",
           "reset": "latched",
           "text": "Шов расходится вдоль насечки, не задевая несущий лист."
+        },
+        {
+          "id": "choir.dust.to.choir.archive.joint",
+          "kind": "route_joint",
+          "at": [
+            7.8,
+            0.4
+          ],
+          "action": "conduct",
+          "link": "choir.dust.to.choir.archive",
+          "geometry": "hot_seam",
+          "reset": "latched",
+          "text": "Размягчённая насечка отпустила заросший засов."
         }
       ],
       "encounters": [],
@@ -6508,7 +6560,21 @@
         2.5,
         0.1
       ],
-      "features": [],
+      "features": [
+        {
+          "id": "white.veranda.to.white.lantern.joint",
+          "kind": "route_joint",
+          "at": [
+            10.2,
+            0.45
+          ],
+          "action": "transfer",
+          "link": "white.veranda.to.white.lantern",
+          "geometry": "socket",
+          "reset": "latched",
+          "text": "Пламя оказалось по ту сторону гнезда. Сохрани оставленное стекло или вернись за ним."
+        }
+      ],
       "encounters": [],
       "grants": [
         {
@@ -6525,6 +6591,908 @@
         }
       ],
       "boss": null
+    },
+    {
+      "id": "court.streetpress",
+      "region": "court",
+      "name": "Подвижный стол пресса",
+      "role": "Под грузовой корзиной — переносной пресс. На верхнем столе лежит старая мера стекла; под столом подметальщик ловит оставленные без присмотра фрагменты.",
+      "map": [
+        4,
+        1
+      ],
+      "size": [
+        22,
+        8
+      ],
+      "solids": [
+        [
+          0,
+          -2,
+          7,
+          2
+        ],
+        [
+          7,
+          -2,
+          4,
+          2.4
+        ],
+        [
+          12.7,
+          -2,
+          9.3,
+          2.25
+        ],
+        [
+          4.5,
+          1.05,
+          3,
+          0.28
+        ],
+        [
+          8.6,
+          2.0,
+          3.8,
+          0.28
+        ],
+        [
+          13.7,
+          1.3,
+          3.4,
+          0.28
+        ],
+        [
+          15.8,
+          2.42,
+          3.1,
+          0.28
+        ]
+      ],
+      "floorCount": 3,
+      "spawn": [
+        1,
+        0
+      ],
+      "collector": [
+        1.8,
+        0
+      ],
+      "checkpoint": null,
+      "stock": [
+        {
+          "id": "court.streetpress.stock1",
+          "at": [
+            2.05,
+            0
+          ],
+          "origin": "court.streetpress",
+          "glass": "copper",
+          "mark": "обрезок локальной мерки · Подвижный стол пресса",
+          "voiceIndex": 2,
+          "voice": "signature_03",
+          "glyph": {
+            "motif": "seed",
+            "notches": 2,
+            "side": "tip",
+            "rim": "facet"
+          }
+        },
+        {
+          "id": "court.streetpress.stock2",
+          "at": [
+            18.1,
+            2.7
+          ],
+          "origin": "court.streetpress",
+          "glass": "copper",
+          "mark": "двойная мерная риска Руты · Подвижный стол пресса",
+          "voiceIndex": 3,
+          "voice": "signature_04",
+          "glyph": {
+            "motif": "bubble",
+            "notches": 2,
+            "side": "tip",
+            "rim": "facet"
+          }
+        }
+      ],
+      "features": [
+        {
+          "id": "court.streetpress.moving_platform1",
+          "kind": "moving_platform",
+          "at": [
+            7.3,
+            0.4
+          ],
+          "from": [
+            6.7,
+            0.9
+          ],
+          "to": [
+            10,
+            1.8
+          ],
+          "width": 1.7,
+          "periodSeconds": 4.8
+        },
+        {
+          "id": "court.streetpress.catch0",
+          "kind": "pit_collector",
+          "at": [
+            1.8,
+            0
+          ],
+          "gap": [
+            11,
+            12.7
+          ],
+          "text": "Разрыв ведёт к сборнику по наклонному лотку."
+        },
+        {
+          "id": "court.streetpress.to.court.cutting.joint",
+          "kind": "route_joint",
+          "at": [
+            21,
+            0.25
+          ],
+          "action": "weld",
+          "link": "court.streetpress.to.court.cutting",
+          "geometry": "brazed_lip",
+          "reset": "latched",
+          "text": "Прихвати стеклянную губку. До соседнего пролёта будет ближе из двора."
+        }
+      ],
+      "encounters": [
+        {
+          "id": "court.streetpress.enemy1",
+          "enemy": "sweeper",
+          "at": [
+            15.2,
+            0.25
+          ]
+        }
+      ],
+      "grants": [
+        {
+          "id": "court.streetpress.court_press_mark",
+          "kind": "witness",
+          "flag": "court_press_mark",
+          "requires": [],
+          "at": [
+            10.8,
+            2.28
+          ],
+          "text": "На латунной мере две шкалы. «Лист на окно» и «лист на ладонь». Последняя зарубка Руты лежит ровно на их пересечении."
+        }
+      ],
+      "boss": null,
+      "optional": true
+    },
+    {
+      "id": "garden.growth",
+      "region": "garden",
+      "name": "Отпечаток руки",
+      "role": "Нижний срез отлит с трёх оставшихся пластин; верхняя жила до сих пор носит форму предплечья. Рубиновый богомол опускает серп на посадочную губку, мотылёк кружит выше.",
+      "map": [
+        9,
+        3
+      ],
+      "size": [
+        24,
+        8
+      ],
+      "solids": [
+        [
+          0,
+          -2,
+          7,
+          2.25
+        ],
+        [
+          7,
+          -2,
+          4,
+          2.7
+        ],
+        [
+          12.7,
+          -2,
+          11.3,
+          2.25
+        ],
+        [
+          4.4,
+          1.48,
+          2.1,
+          0.26
+        ],
+        [
+          2.8,
+          0.85,
+          1.6,
+          0.24
+        ],
+        [
+          8.1,
+          1.74,
+          2.6,
+          0.28
+        ],
+        [
+          13.8,
+          1.27,
+          3,
+          0.28
+        ],
+        [
+          16.3,
+          2.39,
+          3.5,
+          0.28
+        ]
+      ],
+      "floorCount": 4,
+      "spawn": [
+        1,
+        0.25
+      ],
+      "collector": [
+        1.8,
+        0.25
+      ],
+      "checkpoint": null,
+      "stock": [
+        {
+          "id": "garden.growth.stock1",
+          "at": [
+            1.95,
+            0.25
+          ],
+          "origin": "garden.growth",
+          "glass": "emerald",
+          "mark": "обрезок локальной мерки · Отпечаток руки",
+          "voiceIndex": 4,
+          "voice": "signature_05",
+          "glyph": {
+            "motif": "diamond",
+            "notches": 2,
+            "side": "tip",
+            "rim": "facet"
+          }
+        },
+        {
+          "id": "garden.growth.stock2",
+          "at": [
+            19.4,
+            2.67
+          ],
+          "origin": "garden.growth",
+          "glass": "emerald",
+          "mark": "тройная выемка стебля · Отпечаток руки",
+          "voiceIndex": 5,
+          "voice": "signature_06",
+          "glyph": {
+            "motif": "arc",
+            "notches": 2,
+            "side": "tip",
+            "rim": "facet"
+          }
+        }
+      ],
+      "features": [
+        {
+          "id": "garden.growth.weld_anchor1",
+          "kind": "weld_anchor",
+          "at": [
+            15.6,
+            1.55
+          ],
+          "material": "glass",
+          "warmable": true
+        },
+        {
+          "id": "garden.growth.inscription2",
+          "kind": "inscription",
+          "at": [
+            3.7,
+            0.25
+          ],
+          "text": "Снято с живого тела: три пластины. С полным корпусом иди по верхней жиле."
+        },
+        {
+          "id": "garden.growth.catch0",
+          "kind": "pit_collector",
+          "at": [
+            1.8,
+            0.25
+          ],
+          "gap": [
+            11,
+            12.7
+          ],
+          "text": "Разрыв ведёт к сборнику по наклонному лотку."
+        },
+        {
+          "id": "garden.growth.to.garden.nursery.joint",
+          "kind": "route_joint",
+          "at": [
+            22.8,
+            0.25
+          ],
+          "action": "return_cut",
+          "link": "garden.growth.to.garden.nursery",
+          "geometry": "suspension",
+          "reset": "latched",
+          "text": "Подвес срезан. Обратная створка больше не держит нагрузку."
+        }
+      ],
+      "encounters": [
+        {
+          "id": "garden.growth.enemy1",
+          "enemy": "mantis",
+          "at": [
+            14.8,
+            0.25
+          ]
+        },
+        {
+          "id": "garden.growth.enemy2",
+          "enemy": "moth",
+          "at": [
+            21.5,
+            0.25
+          ]
+        }
+      ],
+      "grants": [
+        {
+          "id": "garden.growth.garden_graft_mark",
+          "kind": "witness",
+          "flag": "garden_graft_mark",
+          "requires": [],
+          "at": [
+            18,
+            2.67
+          ],
+          "text": "Три глубокие ямки совпали с костяшками Тари. Надпись ниже: «Рука вернулась не туда, откуда вышла. Теперь её хватит для двух»."
+        }
+      ],
+      "boss": null,
+      "optional": true
+    },
+    {
+      "id": "tide.breakwater",
+      "region": "tide",
+      "name": "Шлюз чужих ручек",
+      "role": "Длинная мерная планка отклоняется вместе с водой, один лоток ходит над разрывом. Чужие ручки от старого окна стали крюками на берегу.",
+      "map": [
+        6,
+        -2
+      ],
+      "size": [
+        23,
+        8
+      ],
+      "solids": [
+        [
+          0,
+          -2,
+          6,
+          2.25
+        ],
+        [
+          6,
+          -2,
+          4.6,
+          1.55
+        ],
+        [
+          12.6,
+          -2,
+          4.4,
+          2.4
+        ],
+        [
+          17,
+          -2,
+          6,
+          2.2
+        ],
+        [
+          2.4,
+          1.18,
+          3,
+          0.26
+        ],
+        [
+          6.2,
+          0.96,
+          2.8,
+          0.28
+        ],
+        [
+          14,
+          1.47,
+          3,
+          0.28
+        ],
+        [
+          16.1,
+          2.53,
+          3.5,
+          0.28
+        ]
+      ],
+      "floorCount": 4,
+      "spawn": [
+        1,
+        0.25
+      ],
+      "collector": [
+        1.8,
+        0.25
+      ],
+      "checkpoint": null,
+      "stock": [
+        {
+          "id": "tide.breakwater.stock1",
+          "at": [
+            1.9,
+            0.25
+          ],
+          "origin": "tide.breakwater",
+          "glass": "cobalt",
+          "mark": "обрезок локальной мерки · Шлюз чужих ручек",
+          "voiceIndex": 6,
+          "voice": "signature_07",
+          "glyph": {
+            "motif": "groove",
+            "notches": 2,
+            "side": "tip",
+            "rim": "facet"
+          }
+        },
+        {
+          "id": "tide.breakwater.stock2",
+          "at": [
+            18.2,
+            2.81
+          ],
+          "origin": "tide.breakwater",
+          "glass": "cobalt",
+          "mark": "опаловый оттиск оконной ручки · Шлюз чужих ручек",
+          "voiceIndex": 7,
+          "voice": "signature_08",
+          "glyph": {
+            "motif": "dot",
+            "notches": 2,
+            "side": "tip",
+            "rim": "facet"
+          }
+        }
+      ],
+      "features": [
+        {
+          "id": "tide.breakwater.moving_platform1",
+          "kind": "moving_platform",
+          "at": [
+            9.8,
+            -0.45
+          ],
+          "from": [
+            9.4,
+            0.4
+          ],
+          "to": [
+            12.65,
+            1.05
+          ],
+          "width": 2.15,
+          "periodSeconds": 5.9
+        },
+        {
+          "id": "tide.breakwater.catch0",
+          "kind": "pit_collector",
+          "at": [
+            1.8,
+            0.25
+          ],
+          "gap": [
+            10.6,
+            12.6
+          ],
+          "text": "Разрыв ведёт к сборнику по наклонному лотку."
+        },
+        {
+          "id": "tide.breakwater.to.tide.counter.joint",
+          "kind": "route_joint",
+          "at": [
+            22,
+            0.2
+          ],
+          "action": "transfer",
+          "link": "tide.breakwater.to.tide.counter",
+          "geometry": "socket",
+          "reset": "latched",
+          "text": "Пламя оказалось по ту сторону гнезда. Сохрани оставленное стекло или вернись за ним."
+        }
+      ],
+      "encounters": [
+        {
+          "id": "tide.breakwater.enemy1",
+          "enemy": "strider",
+          "at": [
+            13.4,
+            0.4
+          ]
+        },
+        {
+          "id": "tide.breakwater.enemy2",
+          "enemy": "lens",
+          "at": [
+            19.8,
+            0.2
+          ]
+        }
+      ],
+      "grants": [
+        {
+          "id": "tide.breakwater.tide_handle_mark",
+          "kind": "witness",
+          "flag": "tide_handle_mark",
+          "requires": [],
+          "at": [
+            15.2,
+            1.75
+          ],
+          "text": "На водомерной планке сохранилась ручка из дворов. Ада отметила не высоту воды, а часы, когда каждый дом мог дождаться лодки."
+        }
+      ],
+      "boss": null,
+      "optional": true
+    },
+    {
+      "id": "choir.archive",
+      "region": "choir",
+      "name": "Регистр окон",
+      "role": "Поднятые голоса закреплены на двух уровнях. Через пустую нижнюю арку можно услышать их по отдельности. Тяга меняется в щите парных певчих, сварщик копит свободные пластины внизу.",
+      "map": [
+        16,
+        2
+      ],
+      "size": [
+        25,
+        8
+      ],
+      "solids": [
+        [
+          0,
+          -2,
+          6,
+          2.1
+        ],
+        [
+          6,
+          -2,
+          5,
+          2.55
+        ],
+        [
+          11,
+          -2,
+          5,
+          2.15
+        ],
+        [
+          17.7,
+          -2,
+          7.3,
+          2.25
+        ],
+        [
+          4,
+          1.19,
+          3.2,
+          0.28
+        ],
+        [
+          8.8,
+          2.27,
+          3.8,
+          0.28
+        ],
+        [
+          12.3,
+          1.33,
+          3,
+          0.28
+        ],
+        [
+          18.2,
+          1.42,
+          3.25,
+          0.28
+        ],
+        [
+          20.7,
+          2.5,
+          3,
+          0.28
+        ]
+      ],
+      "floorCount": 4,
+      "spawn": [
+        1,
+        0.1
+      ],
+      "collector": [
+        1.8,
+        0.1
+      ],
+      "checkpoint": null,
+      "stock": [
+        {
+          "id": "choir.archive.stock1",
+          "at": [
+            2.1,
+            0.1
+          ],
+          "origin": "choir.archive",
+          "glass": "amethyst",
+          "mark": "обрезок локальной мерки · Регистр окон",
+          "voiceIndex": 0,
+          "voice": "signature_01",
+          "glyph": {
+            "motif": "cuts",
+            "notches": 2,
+            "side": "tip",
+            "rim": "facet"
+          }
+        },
+        {
+          "id": "choir.archive.stock2",
+          "at": [
+            22.5,
+            2.78
+          ],
+          "origin": "choir.archive",
+          "glass": "amethyst",
+          "mark": "разомкнутая чаша с риской · Регистр окон",
+          "voiceIndex": 1,
+          "voice": "signature_02",
+          "glyph": {
+            "motif": "crescent",
+            "notches": 2,
+            "side": "tip",
+            "rim": "facet"
+          }
+        }
+      ],
+      "features": [
+        {
+          "id": "choir.archive.heat_seam1",
+          "kind": "heat_seam",
+          "at": [
+            13.7,
+            1.61
+          ],
+          "material": "glass",
+          "warmable": true
+        },
+        {
+          "id": "choir.archive.catch0",
+          "kind": "pit_collector",
+          "at": [
+            1.8,
+            0.1
+          ],
+          "gap": [
+            16,
+            17.7
+          ],
+          "text": "Разрыв ведёт к сборнику по наклонному лотку."
+        },
+        {
+          "id": "choir.archive.to.choir.loft.joint",
+          "kind": "route_joint",
+          "at": [
+            24,
+            0.25
+          ],
+          "action": "weld_draw",
+          "link": "choir.archive.to.choir.loft",
+          "geometry": "confluence",
+          "reset": "latched",
+          "text": "Ступень под кольцом оставлена нарочно. Спаяй губку, затем подтянись."
+        }
+      ],
+      "encounters": [
+        {
+          "id": "choir.archive.enemy1",
+          "enemy": "singers",
+          "at": [
+            13.3,
+            0.15
+          ]
+        },
+        {
+          "id": "choir.archive.enemy2",
+          "enemy": "welder",
+          "at": [
+            21,
+            0.25
+          ]
+        }
+      ],
+      "grants": [
+        {
+          "id": "choir.archive.choir_register_mark",
+          "kind": "witness",
+          "flag": "choir_register_mark",
+          "requires": [],
+          "at": [
+            10.8,
+            2.55
+          ],
+          "text": "Сторож записал жильцов не по фамилиям, а по тому, откуда идёт ветер. «Снять одну общую трубу — открыть двадцать швов»."
+        }
+      ],
+      "boss": null,
+      "optional": true
+    },
+    {
+      "id": "white.lantern",
+      "region": "white",
+      "name": "Ниша для фонарей",
+      "role": "Пустые кольца от съёмных фонарей повторяют жест матрицы. Здесь есть время вспомнить оставленное стекло: никаких врагов, только дальний сухой ход.",
+      "map": [
+        21,
+        2
+      ],
+      "size": [
+        22,
+        8
+      ],
+      "solids": [
+        [
+          0,
+          -2,
+          7,
+          2.35
+        ],
+        [
+          7,
+          -2,
+          4,
+          1.9
+        ],
+        [
+          11,
+          -2,
+          4,
+          2.3
+        ],
+        [
+          15,
+          -2,
+          7,
+          2.5
+        ],
+        [
+          4.5,
+          1.33,
+          3,
+          0.28
+        ],
+        [
+          9.6,
+          1.18,
+          3,
+          0.28
+        ],
+        [
+          13.6,
+          2.32,
+          3.2,
+          0.28
+        ],
+        [
+          17,
+          1.52,
+          3,
+          0.28
+        ]
+      ],
+      "floorCount": 4,
+      "spawn": [
+        1,
+        0.35
+      ],
+      "collector": [
+        1.8,
+        0.35
+      ],
+      "checkpoint": null,
+      "stock": [
+        {
+          "id": "white.lantern.stock1",
+          "at": [
+            2.1,
+            0.35
+          ],
+          "origin": "white.lantern",
+          "glass": "pearl",
+          "mark": "обрезок локальной мерки · Ниша для фонарей",
+          "voiceIndex": 2,
+          "voice": "signature_03",
+          "glyph": {
+            "motif": "seed",
+            "notches": 3,
+            "side": "tip",
+            "rim": "facet"
+          }
+        },
+        {
+          "id": "white.lantern.stock2",
+          "at": [
+            16.45,
+            2.6
+          ],
+          "origin": "white.lantern",
+          "glass": "pearl",
+          "mark": "петля съёмного фонаря · Ниша для фонарей",
+          "voiceIndex": 3,
+          "voice": "signature_04",
+          "glyph": {
+            "motif": "bubble",
+            "notches": 3,
+            "side": "tip",
+            "rim": "facet"
+          }
+        }
+      ],
+      "features": [
+        {
+          "id": "white.lantern.flame_socket1",
+          "kind": "flame_socket",
+          "at": [
+            18.6,
+            1.8
+          ],
+          "material": "glass",
+          "warmable": true
+        },
+        {
+          "id": "white.lantern.to.white.return.joint",
+          "kind": "route_joint",
+          "at": [
+            21,
+            0.5
+          ],
+          "action": "return_cut",
+          "link": "white.lantern.to.white.return",
+          "geometry": "suspension",
+          "reset": "latched",
+          "text": "Подвес срезан. Обратная створка больше не держит нагрузку."
+        }
+      ],
+      "encounters": [],
+      "grants": [
+        {
+          "id": "white.lantern.white_lantern_mark",
+          "kind": "witness",
+          "flag": "white_lantern_mark",
+          "requires": [],
+          "at": [
+            15.3,
+            2.6
+          ],
+          "text": "На каждой оправе одно и то же: «Вернуть после использования». Два слова выцарапаны отдельно — «не свет»."
+        }
+      ],
+      "boss": null,
+      "optional": true
     }
   ],
   "links": [
@@ -7645,6 +8613,256 @@
       "secret": true,
       "challenge": {
         "flag": "court.ribbon.to.court.hopper.joint",
+        "side": "a",
+        "action": "return_cut",
+        "retreat": true
+      }
+    },
+    {
+      "id": "court.basket.to.court.streetpress",
+      "a": "court.basket",
+      "b": "court.streetpress",
+      "atA": [
+        18.4,
+        0
+      ],
+      "atB": [
+        1,
+        0
+      ],
+      "kind": "cable",
+      "requires": [
+        "draw",
+        "weld",
+        "lift"
+      ],
+      "secret": true,
+      "challenge": {
+        "flag": "court.basket.to.court.streetpress.joint",
+        "side": "a",
+        "action": "draw",
+        "retreat": true
+      }
+    },
+    {
+      "id": "court.streetpress.to.court.cutting",
+      "a": "court.streetpress",
+      "b": "court.cutting",
+      "atA": [
+        21,
+        0.25
+      ],
+      "atB": [
+        14.95,
+        0
+      ],
+      "kind": "brazed_lip",
+      "requires": [
+        "weld",
+        "court_press_mark"
+      ],
+      "secret": true,
+      "challenge": {
+        "flag": "court.streetpress.to.court.cutting.joint",
+        "side": "a",
+        "action": "weld",
+        "retreat": true
+      }
+    },
+    {
+      "id": "garden.herbarium.to.garden.growth",
+      "a": "garden.herbarium",
+      "b": "garden.growth",
+      "atA": [
+        18.7,
+        0
+      ],
+      "atB": [
+        1,
+        0.25
+      ],
+      "kind": "confluence",
+      "requires": [
+        "weld",
+        "draw"
+      ],
+      "secret": true,
+      "challenge": {
+        "flag": "garden.herbarium.to.garden.growth.joint",
+        "side": "a",
+        "action": "weld_draw",
+        "retreat": true
+      }
+    },
+    {
+      "id": "garden.growth.to.garden.nursery",
+      "a": "garden.growth",
+      "b": "garden.nursery",
+      "atA": [
+        22.8,
+        0.25
+      ],
+      "atB": [
+        15.1,
+        0
+      ],
+      "kind": "suspension",
+      "requires": [
+        "return_cut",
+        "garden_graft_mark"
+      ],
+      "secret": true,
+      "challenge": {
+        "flag": "garden.growth.to.garden.nursery.joint",
+        "side": "a",
+        "action": "return_cut",
+        "retreat": true
+      }
+    },
+    {
+      "id": "tide.laundry.to.tide.breakwater",
+      "a": "tide.laundry",
+      "b": "tide.breakwater",
+      "atA": [
+        16.7,
+        0.25
+      ],
+      "atB": [
+        1,
+        0.25
+      ],
+      "kind": "hot_seam",
+      "requires": [
+        "conduct"
+      ],
+      "secret": true,
+      "challenge": {
+        "flag": "tide.laundry.to.tide.breakwater.joint",
+        "side": "a",
+        "action": "conduct",
+        "retreat": true
+      }
+    },
+    {
+      "id": "tide.breakwater.to.tide.counter",
+      "a": "tide.breakwater",
+      "b": "tide.counter",
+      "atA": [
+        22,
+        0.2
+      ],
+      "atB": [
+        18,
+        0
+      ],
+      "kind": "socket",
+      "requires": [
+        "transfer",
+        "tide_handle_mark"
+      ],
+      "secret": true,
+      "challenge": {
+        "flag": "tide.breakwater.to.tide.counter.joint",
+        "side": "a",
+        "action": "transfer",
+        "retreat": true
+      }
+    },
+    {
+      "id": "choir.dust.to.choir.archive",
+      "a": "choir.dust",
+      "b": "choir.archive",
+      "atA": [
+        7.8,
+        0.4
+      ],
+      "atB": [
+        1,
+        0.1
+      ],
+      "kind": "hot_seam",
+      "requires": [
+        "conduct"
+      ],
+      "secret": true,
+      "challenge": {
+        "flag": "choir.dust.to.choir.archive.joint",
+        "side": "a",
+        "action": "conduct",
+        "retreat": true
+      }
+    },
+    {
+      "id": "choir.archive.to.choir.loft",
+      "a": "choir.archive",
+      "b": "choir.loft",
+      "atA": [
+        24,
+        0.25
+      ],
+      "atB": [
+        19.4,
+        0
+      ],
+      "kind": "confluence",
+      "requires": [
+        "weld",
+        "draw",
+        "choir_register_mark"
+      ],
+      "secret": true,
+      "challenge": {
+        "flag": "choir.archive.to.choir.loft.joint",
+        "side": "a",
+        "action": "weld_draw",
+        "retreat": true
+      }
+    },
+    {
+      "id": "white.veranda.to.white.lantern",
+      "a": "white.veranda",
+      "b": "white.lantern",
+      "atA": [
+        10.2,
+        0.45
+      ],
+      "atB": [
+        1,
+        0.35
+      ],
+      "kind": "socket",
+      "requires": [
+        "credits",
+        "transfer"
+      ],
+      "secret": true,
+      "challenge": {
+        "flag": "white.veranda.to.white.lantern.joint",
+        "side": "a",
+        "action": "transfer",
+        "retreat": true
+      }
+    },
+    {
+      "id": "white.lantern.to.white.return",
+      "a": "white.lantern",
+      "b": "white.return",
+      "atA": [
+        21,
+        0.5
+      ],
+      "atB": [
+        17.7,
+        0
+      ],
+      "kind": "suspension",
+      "requires": [
+        "return_cut",
+        "white_lantern_mark"
+      ],
+      "secret": true,
+      "challenge": {
+        "flag": "white.lantern.to.white.return.joint",
         "side": "a",
         "action": "return_cut",
         "retreat": true

@@ -7,6 +7,20 @@ func _initialize() -> void:
 	var w=R.load_world();var world=R.new();world.configure(w)
 	var failures=[]
 	for room in w.rooms:
+		if room.boss!=null:
+			world.enter(room,{})
+			var blocking:Array[Rect2]=world.solids().duplicate()
+			blocking.append_array(world.one_ways())
+			var probe=P.new()
+			if not probe.can_stand(R._v(room.checkpoint),8,blocking):
+				failures.append([room.id,"boss checkpoint has no full-body clearance"])
+			for reserve in room.stock:
+				if not probe.can_stand(R._v(reserve.at),8,blocking):
+					failures.append([reserve.id,"finite reserve is under inaccessible slab"])
+			for f in room.features:
+				if f.kind=="ending_socket" and f.action=="transfer":
+					if not probe.can_stand(R._v(f.at),1,blocking):
+						failures.append([f.id,"flame cannot assemble in authored end socket"])
 		if room.id not in ["tide.laundry","garden.herbarium"]:continue
 		world.enter(room,{})
 		var gauge={}
