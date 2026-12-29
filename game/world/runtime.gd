@@ -179,6 +179,12 @@ func interactions(hero:Vector2, progress:Dictionary={}, reach:float=1.65) -> Arr
 		var v=f.duplicate();v.position=p;v.distance=p.distance_to(hero)
 		v.locked=f.kind=="ending_socket" and not (_boss_open or current.get("last_form",false))
 		out.append(v)
+	if room.get("checkpoint")!=null:
+		var p=_v(room.checkpoint)
+		if p.distance_to(hero)<=reach:
+			out.append({"kind":"furnace","id":str(room.id)+".furnace","name":"Безопасная печь",
+				"at":[p.x,p.y],"position":p,"distance":hero.distance_to(p),"locked":false,
+				"text":"Сохранить у печи."})
 	for l in _doors.get(room.get("id",""),[]):
 		var is_a=room.id==l.a
 		var p=_v(l.atA if is_a else l.atB)
