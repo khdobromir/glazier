@@ -1,0 +1,24 @@
+# Casting bench · original GLAZIER visual assets
+
+All meshes here were authored for this project as small editable, deterministic recipes. The supplied greenhouse illustration is a visual direction, not a texture, mesh or backdrop. No downloaded geometry, character sprites, fonts, HDR panoramas or texture packs are used. No project-wide license is inferred.
+
+From the repository root, offline (Python 3.10+ standard library):
+
+```sh
+python3 assets/art/source/build.py
+python3 assets/art/source/verify.py
+```
+
+**Edit the authoring source, regenerate, inspect in the game.** `forge.py` contains the swatches and physically dimensioned primitives (indexed, smoothly bevelled sheet casts, continuous radius sweeps, turned beads and cambered leaves). `greenhouse.py` hand-composes the comparative room. `players.py` holds the hero's articulated skeleton, eight individually removable protective petals, the insect and the detached shard. `districts.py` describes the five skylines/trims. `cast.py` and `keepers.py` author each enemy, boss and resident separately. They do not bake cameras, attach HUD text to the world, or alter collision geometry.
+
+**Scale and placement.** Screen X right, Y up, Z forward. The hero, other actors and furniture have their ground contact near local Y=0, whereas region backdrops are authored for the reference 20 m wide view with floor at Y=3. Place a backdrop at (room centre, floor−3, 0), and place floors at the actual physics top, not vice versa. A 2 m floor trim has no authoritative collider. The canonical greenhouse contains two physical-looking, separately addressable shelf nodes; remove these before placing generic world floors, or adapt the physics to these exact two shelves. Far, middle, working detail, foreground and actors can move at distinct parallax rates: camera depth alone does not produce parallax in orthographic projection.
+
+**Materials.** `generated/materials.json` stores sRGB swatches, roughness, metallic and emission. glTF PBR bases are already linearized. The native renderer converts sRGB to linear once. The meshes are solids with measurable depth, smooth normals, broad faces, rolled seams and authored side sections. Vertex RGB is white; **COLOR_0.a encodes optical thickness, never opacity**. Keep the hero fire and iris saved-light material luminous, brass metallic/opaque, distant architecture matte. Avoid global screen tint and alpha-blending every triangle. Local refraction, directional contrast, contact shadows and mist lighting are the renderer's responsibility.
+
+**Rigs and variation.** `manifest.json` maps each world ID to its character file, feet-relative bind bounds, orientation, primary weight, anticipation and contact nodes. Pivot names are meaningful and parent-relative; apply local Z rotations relative to the rest pose. Do not rotate the entire scene to fake attacks or spin a hero whose aim just reversed. The flame and anatomy remain after hiding any `plate_0…7`. Incoming plate glass and historical marks should be driven by the runtime ledger, not the bind-pose palette or the temporary inventory index. The dual-bowl singers and the Last Form's two separate sliding hands can change pose/visibility independently. Wing beats, bag rake, claw hits and limb reach require actual per-encounter timing, not a generic root pulse.
+
+**Two readers, one mesh.** Every original is exported as standard editable glTF 2.0 binary and, for the comparative raylib renderer, an identical lean indexed GGM. Choose one format in the shipping package. GGM1, little endian: header `GGM1,u32 nodeCount`; nodes in hierarchy order: `string name,i32 parent,f32[3] localTranslate,u32 primitiveCount`; primitive: `string materialKey,u32 vertexCount,u32 indexCount`, then vertices `f32[3] position,f32[3] normal,f32[4] RGBA`, then u16 indices. Strings use u16 byte lengths + UTF-8 bytes. No external URI or decoding dependency. GLB COLOR_0 uses normalized bytes, same thickness to rounding tolerance.
+
+**Interpret QA correctly.** The paired export verifier checks the actual binary stores, not source data alone. Authoring stills of isolated assets are not in-game captures, evidence of playability or benchmarks. Test the final image in motion on its actual rendering path; see the comparison under `experiments/`.
+
+**Room dressing.** `dressing.json` is a hand-curated per-room placement list, separate from the structural region kit. Each entry selects one of 23 editable close/middle-distance props authored in `source/relics.py`, namespaced by `manifest.props`. Place at room width × x, top of local floor + yOffset, z behind actors, uniform scale. Keep these out of collision and lower their brightness near combat. There are genuine hinged/animated nodes for the first bellows (`cheek`), final window (`sash`), bell (`clapper`) and guided press carriage (`traveller`).

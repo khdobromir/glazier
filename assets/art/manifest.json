@@ -1,0 +1,633 @@
+{
+  "schema": 1,
+  "coordinates": "metres +Y up, +Z toward viewer; actor root = feet; local rotation +Z = screen-counter-clockwise",
+  "actors": {
+    "hero": {
+      "model": "hero",
+      "bounds": [
+        [
+          -0.45,
+          0.002,
+          -0.124
+        ],
+        [
+          1.097,
+          1.5566,
+          0.1854
+        ]
+      ],
+      "vertices": 5680,
+      "category": "player",
+      "facing": 1,
+      "weight": "chest",
+      "anticipate": "elbow_R",
+      "contact": "pipe"
+    },
+    "sweeper": {
+      "model": "actor_sweeper",
+      "bounds": [
+        [
+          -1.0602,
+          -0.0179,
+          -0.1403
+        ],
+        [
+          0.5237,
+          0.8491,
+          0.2205
+        ]
+      ],
+      "vertices": 2384,
+      "category": "enemy",
+      "facing": -1,
+      "weight": "body",
+      "anticipate": "rake",
+      "contact": "rake"
+    },
+    "hopper": {
+      "model": "actor_hopper",
+      "bounds": [
+        [
+          -0.6401,
+          0.0279,
+          -0.0988
+        ],
+        [
+          0.5508,
+          1.1734,
+          0.1857
+        ]
+      ],
+      "vertices": 1688,
+      "category": "enemy",
+      "facing": -1,
+      "weight": "body",
+      "anticipate": "leg_R",
+      "contact": "end_leg_R"
+    },
+    "bearer": {
+      "model": "actor_bearer",
+      "bounds": [
+        [
+          -0.7,
+          -0.001,
+          -0.1008
+        ],
+        [
+          0.44,
+          1.31,
+          0.3104
+        ]
+      ],
+      "vertices": 1356,
+      "category": "enemy",
+      "facing": -1,
+      "weight": "body",
+      "anticipate": "shield",
+      "contact": "shield"
+    },
+    "spitter": {
+      "model": "actor_spitter",
+      "bounds": [
+        [
+          -0.6824,
+          -0.001,
+          -0.0835
+        ],
+        [
+          0.4643,
+          1.0158,
+          0.21
+        ]
+      ],
+      "vertices": 1489,
+      "category": "enemy",
+      "facing": -1,
+      "weight": "body",
+      "anticipate": "nozzle",
+      "contact": "nozzle"
+    },
+    "mantis": {
+      "model": "mantis",
+      "bounds": [
+        [
+          -1.3407,
+          -0.0105,
+          -0.1862
+        ],
+        [
+          1.3877,
+          2.4335,
+          0.2338
+        ]
+      ],
+      "vertices": 3894,
+      "category": "enemy",
+      "facing": -1,
+      "weight": "thorax",
+      "anticipate": "upper_R",
+      "contact": "claw_R"
+    },
+    "weaver": {
+      "model": "actor_weaver",
+      "bounds": [
+        [
+          -0.5504,
+          0.0399,
+          -0.0972
+        ],
+        [
+          0.5304,
+          2.4703,
+          0.1728
+        ]
+      ],
+      "vertices": 2718,
+      "category": "enemy",
+      "facing": -1,
+      "weight": "body",
+      "anticipate": "fore",
+      "contact": "filament"
+    },
+    "moth": {
+      "model": "actor_moth",
+      "bounds": [
+        [
+          -0.7224,
+          0.5086,
+          -0.1303
+        ],
+        [
+          0.7024,
+          1.4765,
+          0.161
+        ]
+      ],
+      "vertices": 2632,
+      "category": "enemy",
+      "facing": -1,
+      "weight": "body",
+      "anticipate": "wing_L",
+      "contact": "wing_R"
+    },
+    "snail": {
+      "model": "actor_snail",
+      "bounds": [
+        [
+          -0.6402,
+          0.0537,
+          -0.205
+        ],
+        [
+          0.6002,
+          0.8858,
+          0.2219
+        ]
+      ],
+      "vertices": 1468,
+      "category": "enemy",
+      "facing": -1,
+      "weight": "body",
+      "anticipate": "shell",
+      "contact": "shell"
+    },
+    "lens": {
+      "model": "actor_lens",
+      "bounds": [
+        [
+          -0.576,
+          -0.001,
+          -0.1
+        ],
+        [
+          0.29,
+          1.39,
+          0.206
+        ]
+      ],
+      "vertices": 1744,
+      "category": "enemy",
+      "facing": -1,
+      "weight": "body",
+      "anticipate": "optic",
+      "contact": "optic"
+    },
+    "strider": {
+      "model": "actor_strider",
+      "bounds": [
+        [
+          -0.84,
+          -0.004,
+          -0.103
+        ],
+        [
+          0.828,
+          0.7368,
+          0.135
+        ]
+      ],
+      "vertices": 2336,
+      "category": "enemy",
+      "facing": -1,
+      "weight": "body",
+      "anticipate": "leg_1",
+      "contact": "end_leg_0"
+    },
+    "anchorite": {
+      "model": "actor_anchorite",
+      "bounds": [
+        [
+          -0.6828,
+          -0.0285,
+          -0.149
+        ],
+        [
+          0.62,
+          1.15,
+          0.167
+        ]
+      ],
+      "vertices": 1852,
+      "category": "enemy",
+      "facing": -1,
+      "weight": "body",
+      "anticipate": "hook",
+      "contact": "hook"
+    },
+    "siphon": {
+      "model": "actor_siphon",
+      "bounds": [
+        [
+          -0.76,
+          0.0369,
+          -0.198
+        ],
+        [
+          0.3443,
+          1.1446,
+          0.198
+        ]
+      ],
+      "vertices": 1102,
+      "category": "enemy",
+      "facing": -1,
+      "weight": "body",
+      "anticipate": "throat",
+      "contact": "throat"
+    },
+    "bellman": {
+      "model": "actor_bellman",
+      "bounds": [
+        [
+          -0.52,
+          -0.001,
+          -0.115
+        ],
+        [
+          0.563,
+          1.409,
+          0.175
+        ]
+      ],
+      "vertices": 1772,
+      "category": "enemy",
+      "facing": -1,
+      "weight": "body",
+      "anticipate": "hammer",
+      "contact": "bell"
+    },
+    "singers": {
+      "model": "actor_singers",
+      "bounds": [
+        [
+          -0.4673,
+          -0.0099,
+          -0.098
+        ],
+        [
+          0.4373,
+          1.0187,
+          0.17
+        ]
+      ],
+      "vertices": 1020,
+      "category": "enemy",
+      "facing": -1,
+      "weight": "body",
+      "anticipate": "voice_0",
+      "contact": "voice_1"
+    },
+    "welder": {
+      "model": "actor_welder",
+      "bounds": [
+        [
+          -0.8001,
+          -0.001,
+          -0.0905
+        ],
+        [
+          0.5608,
+          1.0149,
+          0.243
+        ]
+      ],
+      "vertices": 1510,
+      "category": "enemy",
+      "facing": -1,
+      "weight": "body",
+      "anticipate": "electrode",
+      "contact": "torch"
+    },
+    "duelist": {
+      "model": "actor_duelist",
+      "bounds": [
+        [
+          -1.0201,
+          -0.001,
+          -0.089
+        ],
+        [
+          0.4403,
+          1.4604,
+          0.144
+        ]
+      ],
+      "vertices": 2055,
+      "category": "enemy",
+      "facing": -1,
+      "weight": "body",
+      "anticipate": "upper_R",
+      "contact": "claw_upper_R"
+    },
+    "collector": {
+      "model": "boss_collector",
+      "bounds": [
+        [
+          -1.1638,
+          -0.001,
+          -0.285
+        ],
+        [
+          1.02,
+          2.09,
+          0.33
+        ]
+      ],
+      "vertices": 3952,
+      "category": "boss",
+      "facing": -1,
+      "weight": "body",
+      "anticipate": "cabinet",
+      "contact": "shield"
+    },
+    "gardener": {
+      "model": "boss_gardener",
+      "bounds": [
+        [
+          -1.4247,
+          -0.0389,
+          -0.1805
+        ],
+        [
+          1.2047,
+          2.29,
+          0.2432
+        ]
+      ],
+      "vertices": 4230,
+      "category": "boss",
+      "facing": -1,
+      "weight": "body",
+      "anticipate": "sickle_crown",
+      "contact": "sickle_R"
+    },
+    "ferryman": {
+      "model": "boss_ferryman",
+      "bounds": [
+        [
+          -1.0213,
+          -0.0208,
+          -0.17
+        ],
+        [
+          1.38,
+          2.0377,
+          0.2445
+        ]
+      ],
+      "vertices": 2101,
+      "category": "boss",
+      "facing": -1,
+      "weight": "body",
+      "anticipate": "keel",
+      "contact": "oar"
+    },
+    "choir": {
+      "model": "boss_choir",
+      "bounds": [
+        [
+          -1.0536,
+          -0.0118,
+          -0.308
+        ],
+        [
+          1.0452,
+          1.937,
+          0.2034
+        ]
+      ],
+      "vertices": 2076,
+      "category": "boss",
+      "facing": -1,
+      "weight": "body",
+      "anticipate": "bowl_0",
+      "contact": "bowl_1"
+    },
+    "restorer": {
+      "model": "boss_restorer",
+      "bounds": [
+        [
+          -1.389,
+          0.0059,
+          -0.2
+        ],
+        [
+          1.489,
+          2.3649,
+          0.2
+        ]
+      ],
+      "vertices": 3872,
+      "category": "boss",
+      "facing": -1,
+      "weight": "body",
+      "anticipate": "sleeve_1",
+      "contact": "end_sleeve_4"
+    },
+    "last_form": {
+      "model": "boss_last_form",
+      "bounds": [
+        [
+          -1.01,
+          0.0,
+          -0.136
+        ],
+        [
+          1.02,
+          2.59,
+          0.2
+        ]
+      ],
+      "vertices": 2588,
+      "category": "boss",
+      "facing": -1,
+      "weight": "body",
+      "anticipate": "hand_L",
+      "contact": "hand_R"
+    },
+    "ruta": {
+      "model": "npc_ruta",
+      "bounds": [
+        [
+          -0.6781,
+          -0.001,
+          -0.105
+        ],
+        [
+          0.3179,
+          1.246,
+          0.1587
+        ]
+      ],
+      "vertices": 1766,
+      "category": "resident",
+      "facing": -1,
+      "weight": "body",
+      "anticipate": "wrist",
+      "contact": "end_wrist"
+    },
+    "tari": {
+      "model": "npc_tari",
+      "bounds": [
+        [
+          -0.5386,
+          -0.001,
+          -0.105
+        ],
+        [
+          0.3302,
+          1.3654,
+          0.1587
+        ]
+      ],
+      "vertices": 2252,
+      "category": "resident",
+      "facing": -1,
+      "weight": "body",
+      "anticipate": "wrist",
+      "contact": "end_wrist"
+    },
+    "ada": {
+      "model": "npc_ada",
+      "bounds": [
+        [
+          -0.7645,
+          -0.001,
+          -0.105
+        ],
+        [
+          0.197,
+          1.5284,
+          0.1587
+        ]
+      ],
+      "vertices": 1734,
+      "category": "resident",
+      "facing": -1,
+      "weight": "body",
+      "anticipate": "wrist",
+      "contact": "end_wrist"
+    }
+  },
+  "regions": {
+    "court": {
+      "backdrop": "kit_copper",
+      "tread": "tread_copper"
+    },
+    "garden": {
+      "backdrop": "kit_garden",
+      "tread": "tread_garden"
+    },
+    "tide": {
+      "backdrop": "kit_tide",
+      "tread": "tread_tide"
+    },
+    "choir": {
+      "backdrop": "kit_cathedral",
+      "tread": "tread_cathedral"
+    },
+    "white": {
+      "backdrop": "kit_foundry",
+      "tread": "tread_foundry"
+    }
+  },
+  "sets": {
+    "greenhouse": {
+      "model": "greenhouse",
+      "bounds": [
+        [
+          -11.47,
+          -1.1,
+          -13.45
+        ],
+        [
+          11.47,
+          12.0218,
+          0.8661
+        ]
+      ],
+      "vertices": 48364
+    },
+    "shard": {
+      "model": "shard",
+      "bounds": [
+        [
+          -0.47,
+          -0.09,
+          -0.075
+        ],
+        [
+          0.48,
+          0.084,
+          0.1088
+        ]
+      ],
+      "vertices": 164
+    }
+  },
+  "props": {
+    "hearth": "prop_hearth",
+    "bench": "prop_bench",
+    "scale": "prop_scale",
+    "basket": "prop_basket",
+    "bellows": "prop_bellows",
+    "nursery": "prop_nursery",
+    "graft": "prop_graft",
+    "trellis": "prop_trellis",
+    "pollen": "prop_pollen",
+    "trough": "prop_trough",
+    "gauge": "prop_gauge",
+    "anchor": "prop_anchor",
+    "linen": "prop_linen",
+    "stops": "prop_stops",
+    "pipebank": "prop_pipebank",
+    "bell": "prop_bell",
+    "rack": "prop_rack",
+    "crucible": "prop_crucible",
+    "tongs": "prop_tongs",
+    "guides": "prop_guides",
+    "window": "prop_window",
+    "veranda": "prop_veranda",
+    "lamp": "prop_lamp"
+  }
+}

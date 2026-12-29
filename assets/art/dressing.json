@@ -1,0 +1,604 @@
+{
+  "schema": 1,
+  "note": "Pure scenery; normalized x across room, yOffset above the local gameplay floor, z negative behind actors. No colliders. Set width/2, floor-3 for kit backdrops; prop scale is isotropic.",
+  "rooms": {
+    "court.hearth": [
+      {
+        "prop": "hearth",
+        "x": 0.31,
+        "yOffset": 0,
+        "z": -2.35,
+        "scale": 1.55
+      }
+    ],
+    "court.bench": [
+      {
+        "prop": "bench",
+        "x": 0.53,
+        "yOffset": 0,
+        "z": -2.35,
+        "scale": 1.33
+      },
+      {
+        "prop": "bellows",
+        "x": 0.78,
+        "yOffset": 0,
+        "z": -2.62,
+        "scale": 0.88
+      }
+    ],
+    "court.hopper": [
+      {
+        "prop": "basket",
+        "x": 0.73,
+        "yOffset": 0,
+        "z": -2.35,
+        "scale": 1.22
+      }
+    ],
+    "court.ribbon": [
+      {
+        "prop": "linen",
+        "x": 0.26,
+        "yOffset": 0,
+        "z": -2.35,
+        "scale": 1.28
+      },
+      {
+        "prop": "rack",
+        "x": 0.76,
+        "yOffset": 0,
+        "z": -2.62,
+        "scale": 0.95
+      }
+    ],
+    "court.cutting": [
+      {
+        "prop": "gauge",
+        "x": 0.62,
+        "yOffset": 0,
+        "z": -2.35,
+        "scale": 1.36
+      }
+    ],
+    "court.balance": [
+      {
+        "prop": "scale",
+        "x": 0.45,
+        "yOffset": 0,
+        "z": -2.35,
+        "scale": 1.52
+      }
+    ],
+    "court.weighbridge": [
+      {
+        "prop": "basket",
+        "x": 0.81,
+        "yOffset": 0,
+        "z": -2.35,
+        "scale": 1.48
+      },
+      {
+        "prop": "scale",
+        "x": 0.17,
+        "yOffset": 0,
+        "z": -2.62,
+        "scale": 1.1
+      }
+    ],
+    "court.fork": [
+      {
+        "prop": "gauge",
+        "x": 0.38,
+        "yOffset": 0,
+        "z": -2.35,
+        "scale": 1.3
+      },
+      {
+        "prop": "anchor",
+        "x": 0.74,
+        "yOffset": 0,
+        "z": -2.62,
+        "scale": 0.93
+      }
+    ],
+    "court.basket": [
+      {
+        "prop": "basket",
+        "x": 0.55,
+        "yOffset": 0,
+        "z": -2.35,
+        "scale": 1.8
+      }
+    ],
+    "court.bellows": [
+      {
+        "prop": "bellows",
+        "x": 0.59,
+        "yOffset": 0,
+        "z": -2.35,
+        "scale": 1.45
+      },
+      {
+        "prop": "bench",
+        "x": 0.33,
+        "yOffset": 0,
+        "z": -2.62,
+        "scale": 1.05
+      }
+    ],
+    "garden.vestibule": [
+      {
+        "prop": "trellis",
+        "x": 0.22,
+        "yOffset": 0,
+        "z": -2.35,
+        "scale": 1.38
+      }
+    ],
+    "garden.nursery": [
+      {
+        "prop": "nursery",
+        "x": 0.43,
+        "yOffset": 0,
+        "z": -2.35,
+        "scale": 1.48
+      },
+      {
+        "prop": "nursery",
+        "x": 0.71,
+        "yOffset": 0,
+        "z": -2.62,
+        "scale": 1.07
+      }
+    ],
+    "garden.seam": [
+      {
+        "prop": "graft",
+        "x": 0.55,
+        "yOffset": 0,
+        "z": -2.35,
+        "scale": 1.6
+      }
+    ],
+    "garden.iris": [
+      {
+        "prop": "nursery",
+        "x": 0.15,
+        "yOffset": 0,
+        "z": -2.35,
+        "scale": 1.05
+      }
+    ],
+    "garden.trellis": [
+      {
+        "prop": "trellis",
+        "x": 0.65,
+        "yOffset": 0,
+        "z": -2.35,
+        "scale": 1.81
+      }
+    ],
+    "garden.pollen": [
+      {
+        "prop": "pollen",
+        "x": 0.42,
+        "yOffset": 0,
+        "z": -2.35,
+        "scale": 1.74
+      }
+    ],
+    "garden.graft": [
+      {
+        "prop": "graft",
+        "x": 0.4,
+        "yOffset": 0,
+        "z": -2.35,
+        "scale": 1.65
+      },
+      {
+        "prop": "bench",
+        "x": 0.69,
+        "yOffset": 0,
+        "z": -2.62,
+        "scale": 0.91
+      }
+    ],
+    "garden.pruning": [
+      {
+        "prop": "trellis",
+        "x": 0.82,
+        "yOffset": 0,
+        "z": -2.35,
+        "scale": 1.65
+      },
+      {
+        "prop": "graft",
+        "x": 0.23,
+        "yOffset": 0,
+        "z": -2.62,
+        "scale": 1.3
+      }
+    ],
+    "garden.flume": [
+      {
+        "prop": "trough",
+        "x": 0.52,
+        "yOffset": 0,
+        "z": -2.35,
+        "scale": 1.48
+      },
+      {
+        "prop": "pollen",
+        "x": 0.87,
+        "yOffset": 0,
+        "z": -2.62,
+        "scale": 0.83
+      }
+    ],
+    "garden.herbarium": [
+      {
+        "prop": "rack",
+        "x": 0.63,
+        "yOffset": 0,
+        "z": -2.35,
+        "scale": 1.54
+      },
+      {
+        "prop": "graft",
+        "x": 0.3,
+        "yOffset": 0,
+        "z": -2.62,
+        "scale": 1.15
+      }
+    ],
+    "tide.sluice": [
+      {
+        "prop": "trough",
+        "x": 0.62,
+        "yOffset": 0,
+        "z": -2.35,
+        "scale": 1.63
+      }
+    ],
+    "tide.line": [
+      {
+        "prop": "gauge",
+        "x": 0.42,
+        "yOffset": 0,
+        "z": -2.35,
+        "scale": 1.64
+      },
+      {
+        "prop": "trough",
+        "x": 0.73,
+        "yOffset": 0,
+        "z": -2.62,
+        "scale": 1.08
+      }
+    ],
+    "tide.trough": [
+      {
+        "prop": "trough",
+        "x": 0.46,
+        "yOffset": 0,
+        "z": -2.35,
+        "scale": 1.61
+      }
+    ],
+    "tide.skims": [
+      {
+        "prop": "gauge",
+        "x": 0.24,
+        "yOffset": 0,
+        "z": -2.35,
+        "scale": 1.4
+      },
+      {
+        "prop": "gauge",
+        "x": 0.76,
+        "yOffset": 0,
+        "z": -2.62,
+        "scale": 0.9
+      }
+    ],
+    "tide.anchor": [
+      {
+        "prop": "anchor",
+        "x": 0.61,
+        "yOffset": 0,
+        "z": -2.35,
+        "scale": 1.71
+      }
+    ],
+    "tide.siphon": [
+      {
+        "prop": "crucible",
+        "x": 0.37,
+        "yOffset": 0,
+        "z": -2.35,
+        "scale": 1.24
+      },
+      {
+        "prop": "trough",
+        "x": 0.68,
+        "yOffset": 0,
+        "z": -2.62,
+        "scale": 1.51
+      }
+    ],
+    "tide.lockhouse": [
+      {
+        "prop": "anchor",
+        "x": 0.81,
+        "yOffset": 0,
+        "z": -2.35,
+        "scale": 1.49
+      },
+      {
+        "prop": "gauge",
+        "x": 0.17,
+        "yOffset": 0,
+        "z": -2.62,
+        "scale": 1.51
+      }
+    ],
+    "tide.counter": [
+      {
+        "prop": "scale",
+        "x": 0.51,
+        "yOffset": 0,
+        "z": -2.35,
+        "scale": 1.68
+      }
+    ],
+    "tide.laundry": [
+      {
+        "prop": "linen",
+        "x": 0.52,
+        "yOffset": 0,
+        "z": -2.35,
+        "scale": 1.79
+      },
+      {
+        "prop": "basket",
+        "x": 0.76,
+        "yOffset": 0,
+        "z": -2.62,
+        "scale": 1.02
+      }
+    ],
+    "tide.gallery": [
+      {
+        "prop": "trough",
+        "x": 0.38,
+        "yOffset": 0,
+        "z": -2.35,
+        "scale": 1.6
+      },
+      {
+        "prop": "gauge",
+        "x": 0.79,
+        "yOffset": 0,
+        "z": -2.62,
+        "scale": 1.3
+      }
+    ],
+    "choir.narthex": [
+      {
+        "prop": "pipebank",
+        "x": 0.73,
+        "yOffset": 0,
+        "z": -2.35,
+        "scale": 1.32
+      }
+    ],
+    "choir.lung": [
+      {
+        "prop": "bellows",
+        "x": 0.56,
+        "yOffset": 0,
+        "z": -2.35,
+        "scale": 1.47
+      }
+    ],
+    "choir.under": [
+      {
+        "prop": "pipebank",
+        "x": 0.47,
+        "yOffset": 0,
+        "z": -2.35,
+        "scale": 1.19
+      }
+    ],
+    "choir.loft": [
+      {
+        "prop": "stops",
+        "x": 0.27,
+        "yOffset": 0,
+        "z": -2.35,
+        "scale": 1.36
+      },
+      {
+        "prop": "pipebank",
+        "x": 0.76,
+        "yOffset": 0,
+        "z": -2.62,
+        "scale": 1.21
+      }
+    ],
+    "choir.stops": [
+      {
+        "prop": "stops",
+        "x": 0.56,
+        "yOffset": 0,
+        "z": -2.35,
+        "scale": 1.63
+      }
+    ],
+    "choir.vestry": [
+      {
+        "prop": "rack",
+        "x": 0.42,
+        "yOffset": 0,
+        "z": -2.35,
+        "scale": 1.65
+      },
+      {
+        "prop": "window",
+        "x": 0.76,
+        "yOffset": 0,
+        "z": -2.62,
+        "scale": 1.36
+      }
+    ],
+    "choir.bell": [
+      {
+        "prop": "bell",
+        "x": 0.53,
+        "yOffset": 0,
+        "z": -2.35,
+        "scale": 1.97
+      },
+      {
+        "prop": "pipebank",
+        "x": 0.2,
+        "yOffset": 0,
+        "z": -2.62,
+        "scale": 1.12
+      }
+    ],
+    "choir.dust": [
+      {
+        "prop": "bell",
+        "x": 0.33,
+        "yOffset": 0,
+        "z": -2.35,
+        "scale": 1.2
+      },
+      {
+        "prop": "stops",
+        "x": 0.69,
+        "yOffset": 0,
+        "z": -2.62,
+        "scale": 1.32
+      }
+    ],
+    "choir.repair": [
+      {
+        "prop": "bench",
+        "x": 0.56,
+        "yOffset": 0,
+        "z": -2.35,
+        "scale": 1.62
+      },
+      {
+        "prop": "rack",
+        "x": 0.3,
+        "yOffset": 0,
+        "z": -2.62,
+        "scale": 1.27
+      }
+    ],
+    "choir.hatch": [
+      {
+        "prop": "guides",
+        "x": 0.64,
+        "yOffset": 0,
+        "z": -2.35,
+        "scale": 1.51
+      }
+    ],
+    "white.ash": [
+      {
+        "prop": "guides",
+        "x": 0.47,
+        "yOffset": 0,
+        "z": -2.35,
+        "scale": 1.57
+      }
+    ],
+    "white.wick": [
+      {
+        "prop": "lamp",
+        "x": 0.43,
+        "yOffset": 0,
+        "z": -2.35,
+        "scale": 1.38
+      },
+      {
+        "prop": "crucible",
+        "x": 0.75,
+        "yOffset": 0,
+        "z": -2.62,
+        "scale": 1.27
+      }
+    ],
+    "white.tongs": [
+      {
+        "prop": "tongs",
+        "x": 0.54,
+        "yOffset": 0,
+        "z": -2.35,
+        "scale": 1.49
+      }
+    ],
+    "white.return": [
+      {
+        "prop": "bellows",
+        "x": 0.55,
+        "yOffset": 0,
+        "z": -2.35,
+        "scale": 1.47
+      }
+    ],
+    "white.mark": [
+      {
+        "prop": "tongs",
+        "x": 0.28,
+        "yOffset": 0,
+        "z": -2.35,
+        "scale": 1.24
+      },
+      {
+        "prop": "rack",
+        "x": 0.7,
+        "yOffset": 0,
+        "z": -2.62,
+        "scale": 1.36
+      }
+    ],
+    "white.die": [
+      {
+        "prop": "window",
+        "x": 0.55,
+        "yOffset": 0,
+        "z": -2.35,
+        "scale": 1.72
+      },
+      {
+        "prop": "guides",
+        "x": 0.83,
+        "yOffset": 0,
+        "z": -2.62,
+        "scale": 1.25
+      }
+    ],
+    "white.veranda": [
+      {
+        "prop": "veranda",
+        "x": 0.54,
+        "yOffset": 0,
+        "z": -2.35,
+        "scale": 1.63
+      },
+      {
+        "prop": "lamp",
+        "x": 0.76,
+        "yOffset": 0,
+        "z": -2.62,
+        "scale": 1.03
+      }
+    ]
+  }
+}

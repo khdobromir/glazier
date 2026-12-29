@@ -1,0 +1,206 @@
+{
+  "iris_gold": {
+    "srgb": "#ffc226",
+    "roughness": 0.17,
+    "metallic": 0.07,
+    "emission": 0.45
+  },
+  "iris_lit": {
+    "srgb": "#ffdc73",
+    "roughness": 0.18,
+    "metallic": 0.05,
+    "emission": 0.3
+  },
+  "iris_tea": {
+    "srgb": "#e6a51a",
+    "roughness": 0.19,
+    "metallic": 0.12,
+    "emission": 0.2
+  },
+  "canopy": {
+    "srgb": "#4d8991",
+    "roughness": 0.56,
+    "metallic": 0.07,
+    "emission": 0
+  },
+  "quarry": {
+    "srgb": "#245158",
+    "roughness": 0.72,
+    "metallic": 0.05,
+    "emission": 0
+  },
+  "haze_blue": {
+    "srgb": "#496f7d",
+    "roughness": 0.79,
+    "metallic": 0.02,
+    "emission": 0
+  },
+  "jade_cast": {
+    "srgb": "#138674",
+    "roughness": 0.22,
+    "metallic": 0.13,
+    "emission": 0
+  },
+  "viridian": {
+    "srgb": "#155f59",
+    "roughness": 0.21,
+    "metallic": 0.17,
+    "emission": 0
+  },
+  "peridot": {
+    "srgb": "#abc549",
+    "roughness": 0.19,
+    "metallic": 0.12,
+    "emission": 0
+  },
+  "honey": {
+    "srgb": "#fcbe44",
+    "roughness": 0.19,
+    "metallic": 0.11,
+    "emission": 0
+  },
+  "amber_cast": {
+    "srgb": "#f59b27",
+    "roughness": 0.17,
+    "metallic": 0.12,
+    "emission": 0
+  },
+  "amber_deep": {
+    "srgb": "#a94e12",
+    "roughness": 0.22,
+    "metallic": 0.12,
+    "emission": 0
+  },
+  "cobalt_cast": {
+    "srgb": "#18678a",
+    "roughness": 0.19,
+    "metallic": 0.17,
+    "emission": 0
+  },
+  "azure": {
+    "srgb": "#39a1ad",
+    "roughness": 0.2,
+    "metallic": 0.12,
+    "emission": 0
+  },
+  "seed_blue": {
+    "srgb": "#72c2bf",
+    "roughness": 0.22,
+    "metallic": 0.08,
+    "emission": 0
+  },
+  "cobalt_deep": {
+    "srgb": "#235379",
+    "roughness": 0.21,
+    "metallic": 0.16,
+    "emission": 0
+  },
+  "ruby_cast": {
+    "srgb": "#bb272f",
+    "roughness": 0.17,
+    "metallic": 0.15,
+    "emission": 0
+  },
+  "garnet": {
+    "srgb": "#730f32",
+    "roughness": 0.23,
+    "metallic": 0.14,
+    "emission": 0
+  },
+  "carmine": {
+    "srgb": "#e6453b",
+    "roughness": 0.18,
+    "metallic": 0.16,
+    "emission": 0
+  },
+  "opal": {
+    "srgb": "#b8d7ce",
+    "roughness": 0.28,
+    "metallic": 0.05,
+    "emission": 0
+  },
+  "flame": {
+    "srgb": "#ffc24d",
+    "roughness": 0.25,
+    "metallic": 0,
+    "emission": 0.7
+  },
+  "ember": {
+    "srgb": "#ff7b13",
+    "roughness": 0.22,
+    "metallic": 0.08,
+    "emission": 0.55
+  },
+  "rosemary": {
+    "srgb": "#f6aece",
+    "roughness": 0.25,
+    "metallic": 0.04,
+    "emission": 0.48
+  },
+  "brass": {
+    "srgb": "#c29044",
+    "roughness": 0.26,
+    "metallic": 0.78,
+    "emission": 0
+  },
+  "bronze": {
+    "srgb": "#6b5b3e",
+    "roughness": 0.32,
+    "metallic": 0.72,
+    "emission": 0
+  },
+  "ash": {
+    "srgb": "#28454b",
+    "roughness": 0.43,
+    "metallic": 0.47,
+    "emission": 0
+  },
+  "lead": {
+    "srgb": "#304e51",
+    "roughness": 0.37,
+    "metallic": 0.64,
+    "emission": 0
+  },
+  "fog_far": {
+    "srgb": "#285361",
+    "roughness": 0.8,
+    "metallic": 0.04,
+    "emission": 0
+  },
+  "fog_mid": {
+    "srgb": "#315e66",
+    "roughness": 0.68,
+    "metallic": 0.06,
+    "emission": 0
+  },
+  "fog_edge": {
+    "srgb": "#466d71",
+    "roughness": 0.55,
+    "metallic": 0.13,
+    "emission": 0
+  },
+  "char": {
+    "srgb": "#353737",
+    "roughness": 0.52,
+    "metallic": 0.5,
+    "emission": 0
+  },
+  "pearl": {
+    "srgb": "#e1dad0",
+    "roughness": 0.29,
+    "metallic": 0.1,
+    "emission": 0
+  },
+  "amethyst": {
+    "srgb": "#795180",
+    "roughness": 0.23,
+    "metallic": 0.12,
+    "emission": 0
+  },
+  "cerise": {
+    "srgb": "#a54f69",
+    "roughness": 0.22,
+    "metallic": 0.14,
+    "emission": 0
+  }
+}
