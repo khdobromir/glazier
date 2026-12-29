@@ -1,0 +1,5 @@
+# Horizon studies
+
+`horizons.webp` is an original six-cell matte atlas commissioned using OpenAI ImageGen during development. The prompt specifies *distant architecture only*: copper artisan courts, distant winter glasshouse gardens, cobalt-water works, an organ district, opalescent heat-treating yards, and inhabited windows at dusk. There are no characters, platforms, collision outlines, HUD or combat on this layer. The provided concept image was not supplied to the generator, sampled or embedded.
+
+The only source transformation is lossless spatial placement of the six cells plus a quality-92 WebP conversion of the RGB atlas. The original source dimensions are 1536×1024; no external art, textures or photographs were imported. Each cell is sampled behind the proper separate geometry. Grade, local contrast, cast-light streaks and a room-specific pan are set in `shaders/atmosphere.gdshader`. The real midground, moving bodies, visible treads, bevels, z ordering, parallax and collisions remain editable 3D assets, not an animation of a painting.

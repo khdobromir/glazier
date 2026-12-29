@@ -1,0 +1,7 @@
+{
+ "court":{"low":"#101b25","high":"#566963","shaft":"#ffd490","face":"amber_deep","edge":"honey","trim":"brass"},
+ "garden":{"low":"#071923","high":"#386477","shaft":"#b9d1c6","face":"viridian","edge":"jade_cast","trim":"brass"},
+ "tide":{"low":"#0a1c38","high":"#416780","shaft":"#a5e2e8","face":"cobalt_deep","edge":"seed_blue","trim":"opal"},
+ "choir":{"low":"#160e23","high":"#503d63","shaft":"#ecabc6","face":"garnet","edge":"amethyst","trim":"pearl"},
+ "white":{"low":"#1d2428","high":"#747f80","shaft":"#edf4ea","face":"ash","edge":"opal","trim":"bronze"}
+}
