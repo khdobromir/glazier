@@ -1,9 +1,8 @@
-# GLAZIER — status
-Production: Godot 4.8 Mobile Vulkan, 60Hz XY simulation separate from orthographic 3D presentation.
-- Comparative render complete (both actual rendered studies, software GPU; see ENGINE.md).
-- Glass ledger, movement, five powers, adaptive audio, Russian UI, maps, two endings and full campaign implemented.
-- 52 authored rooms, 67 two-way links, 90 finite plates, 16 ordinary enemy types, six two-phase bosses, 5 optional mastery routes.
-- Full ordinary-command routes across both middle-region orders reached credits and original hearth; earlier development QA release reproduced both command and event traces. Final exact release acceptance is tracked in the separate package report.
-- Baseline target: 1920×1080 at 60Hz, Ryzen 5 7430U / Vega 7. Software Vulkan successfully runs at native 1080p but is not the target device. Built-in benchmark, raw timing logs and instructions provided.
-- Remaining unverified: target laptop frame time and physical audio/controller experience; beginner duration; reference's photographic detail is not reproduced exactly. No public remote configured.
-- Next: verify the official Linux export from clean final Git source, preserve complete Git history and evidence, deliver to author for independent playtest.
+# GLAZIER — v0.1.0 · acceptance
+- Production: Godot 4.8 Mobile Vulkan, 60Hz XY simulation separate from orthographic 3D presentation.
+- Complete first campaign: 52 rooms, 67 two-way links, 90 finite marked plates, 16 ordinary enemy types, six two-phase bosses, five powers, five optional mastery circuits, two endings. Russian UI, keyboard/gamepad mapping, save/resume and postcredits.
+- Clean ordinary Linux export built and validated from production commit `45581ca720c408c2eb4f35beb0c6419878dc2e98`. Executable SHA256 `61166981b1cf57b9f21f1985e921ba8236237f5d82a9c2e6a5a99ed14a89bd1f`. Later changes are QA scripts/docs only.
+- Clean separate official release-template QA export: `452240a4787dd99e73b1008ac442083f4d5888db`. Both normal-command routes and independent replay match exact commands, events, flags and final state. Garden 13,556 ticks (six bosses, gift/resume, window/hearth), Tide 11,556 (no gift, lamp/hearth); optional combined source QA 23,107 ticks, five rewards, 24 joints. Not human duration.
+- Clean source test suite passed: 2,104 production core, 64 integration, 41 controller, 64 encounter, 12 tactics, 78 mastery geometry; all six minimum-mass arena fights, exhausted-material retreat and exact lethal rollback; audio and UI input tests. Actual view proof across 52 rooms, original art and audio; details in test report and module docs.
+- Software Vulkan measured on EPYC/llvmpipe at native 1920×1080 with ordinary release binary. The target Vega 7 and 60fps are not certified; see built-in benchmark. Physical audio/gamepad and first-human duration are unverified. Cast-glass art remains more graphic and less physically detailed than the supplied illustration. 
+- No remote configured; full recovery tested from local Git bundle. Next: author playtest and target device measurement before claiming performance/art polish.
