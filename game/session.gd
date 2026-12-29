@@ -21,6 +21,8 @@ var events: Array[Dictionary] = []
 var selected_slot := 7
 var pending_swap := ""
 var pending_offer := false
+var offer_until := 0
+var swap_until := 0
 var active_ticks := 0
 var save_error := ""
 
@@ -372,6 +374,7 @@ func _interact_plate(pane: Dictionary) -> void:
 		pending_swap = ""
 	else:
 		pending_swap = String(pane.id)
+		swap_until=active_ticks+180
 		_notice("F ещё раз: заменить выбранную пластину " + str(selected_slot+1) + " · " + String(pane.get("mark","")))
 
 func _interact() -> void:
@@ -416,6 +419,7 @@ func _interact() -> void:
 			"gift_fixture":
 				if not pending_offer:
 					pending_offer = true
+					offer_until=active_ticks+180
 					_notice("F ещё раз: оставить одну свою пластину для меха.")
 				else:
 					pending_offer = false
@@ -437,7 +441,7 @@ func _interact() -> void:
 						var ok := ledger.gather(gift,room_id,player.pos,clear,_blocking_rects()) if ledger.body_count()<8 else ledger.swap(gift,_selected_body(),room_id,player.pos,true,_blocking_rects())
 						if ok: checkpoint()
 						pending_swap = ""
-					else: pending_swap=gift
+					else: pending_swap=gift; swap_until=active_ticks+180
 				return
 			"ending_socket":
 				_notice("Заверши заказ стеклом: " + ("Спайка (Q)" if i.action=="weld" else "Перенос пламени (G)") + ".")
@@ -491,6 +495,8 @@ func _consume(items: Array) -> bool:
 func tick(command: Dictionary) -> void:
 	if not active: return
 	active_ticks += 1
+	if pending_offer and active_ticks>offer_until: pending_offer=false
+	if not pending_swap.is_empty() and active_ticks>swap_until: pending_swap=""
 	if command.has("slot"): selected_slot=clampi(int(command.slot),0,7)
 	var solids := chamber.solids()
 	var one_ways := chamber.one_ways().duplicate()

@@ -14,11 +14,9 @@ var mode := "menu"
 var effects: Array = []
 var mouse_aim := true
 var last_room := ""
-var last_step_time := 0.0
 var step_timer := 0.0
 var focused := true
 var release_ticks := 0
-var fatal_error := ""
 var quitting := false
 
 const ACTIONS := ["move_left","move_right","jump","drop","attack","fire","recall","pulse","dash",
@@ -181,6 +179,7 @@ func _start(is_new:bool) -> void:
 		if not session.resume(loaded):
 			ui.show_message("Сохранение недоступно.",4)
 			return
+	Engine.max_fps=0
 	mode="game"
 	last_room=""
 	ui.show_game()
@@ -192,11 +191,13 @@ func _start(is_new:bool) -> void:
 func _pause() -> void:
 	if mode!="game": return
 	mode="pause"
+	Engine.max_fps=30
 	session.save()
 	ui.show_pause()
 	audio.set_paused(true)
 
 func _resume() -> void:
+	Engine.max_fps=0
 	mode="game"
 	ui.show_game()
 	audio.set_paused(false)
@@ -244,6 +245,7 @@ func _quit() -> void:
 func _map() -> void:
 	if mode!="game": return
 	mode="map"
+	Engine.max_fps=30
 	var plates: Array = []
 	for id: String in session.visited: plates.append_array(session.ledger.view(id))
 	ui.show_map(world,session.visited,session.room_id,plates,session.flags)
@@ -335,5 +337,5 @@ func _process(delta:float) -> void:
 	state["look"]=Input.get_axis("look_down","look_up")
 	state["shake"]=float(settings.shake)
 	state["flashes"]=float(settings.flashes)
-	view.render_frame(state,delta if mode=="game" else 0.0)
+	if mode=="game" or not state.effects.is_empty(): view.render_frame(state,delta if mode=="game" else 0.0)
 	ui.update_hud(state)
