@@ -1,0 +1,66 @@
+{
+  "artifact_kind": "rendered comparison, not target machine or final campaign",
+  "cpu": "AMD EPYC 9V45 (shared VM)",
+  "display": "GLFW 3.4 null platform / OSMesa, no physical GPU",
+  "renderer": "llvmpipe LLVM 19.1.7 / OpenGL 4.5 / Mesa 25.0.7",
+  "source": {
+    "assets/art/generated/greenhouse.ggm": "2fd4efa2dc19419ceaa5e486968a143f1a1d5f6bfcb67d6be6efcfe60b1d5260",
+    "assets/art/generated/hero.ggm": "50ea0b1f8b1ce21cc1c7ff8b6435357247ff65b30a4c5ee3c2ecb124ea63c2db",
+    "assets/art/generated/kit_cathedral.ggm": "ca2b552a3a7449d700913c6ed6616495fbefea9e0aafb9f95f12779b69a7554f",
+    "assets/art/generated/kit_copper.ggm": "086111dc91a739794be75841a7699595cff08269e0631ae568888b0a6cdd0d42",
+    "assets/art/generated/kit_foundry.ggm": "cae2828766e553affdd3f4331378b23763184f02fcf80bb856466b7883519cbd",
+    "assets/art/generated/kit_garden.ggm": "9c3026ee16dfc2ceeb0ae01dd896039ccaf6dd683a5bd6b6416ca7fb8fa927ec",
+    "assets/art/generated/kit_tide.ggm": "2dbea2ed5b5b5134e4c375524a739e358eba3f6cdf9a7f3f4f40ef64329a9beb",
+    "assets/art/generated/mantis.ggm": "5055c589879fa13fface7a59c8167c7a701e133172e3a203e410ad2a24b69f3d",
+    "assets/art/generated/shard.ggm": "c0738c78402e54a01f2be99984ef94c61c4a39fcdad8c0936df9ca30bbee0317",
+    "assets/art/generated/tread_cathedral.ggm": "5e5548dd649a698802f5b9624645321808bd5e5b6ae59b6e5bed3541bee61006",
+    "assets/art/generated/tread_copper.ggm": "0813b2ead6a2cf1d5c06fff381ccc5b8204e90f8afa62135a88c616d936b211c",
+    "assets/art/generated/tread_foundry.ggm": "9dd05f2820c9c807a32dad6814a60c91870112545b5ef4037ce6a7f29e2b4d72",
+    "assets/art/generated/tread_garden.ggm": "af4a60ecb2ade5ecdc022ceb73625f85fc7dc2dd71d9ab6920f218b2a425a36b",
+    "assets/art/generated/tread_tide.ggm": "bf567f7add8598df76e310b46892c2f335beca0ba8fb80e577c1d72bbeb94278",
+    "assets/art/generated/materials.json": "a37877c48dbcf41d3bfe56fc4423416d887a9c3f59323c00fb101d95abb42729",
+    "experiments/raylib/shaders/cast.fs": "7fd8b7db22792c4bc61cd23e5b8ac71c1da83754aab72fa18d5d769ff38c570e",
+    "experiments/raylib/shaders/cast.vs": "158bc35e266ab812787f5109c62357641b84f66f9871d5e25716ffafbb0607ce",
+    "experiments/raylib/shaders/sky.fs": "e4dd087cd5ef61e5209269961b25229e73172200ca7359c6b0d1bf40dc562846"
+  },
+  "stills": {
+    "break.png": "8872e660680fa6ee5aa2f5aff58bd89f2d4fb3f0b4898fec21ecc921407b9959",
+    "rest.png": "c5f41f4b5989f1622c633dfa9c73c226705ef8c09b1958605d75291ec84b6bc0",
+    "slash.png": "412c9c5daefeb907b86b26ced5c73f09dbd1c55515b25ea10c7b9ac1694d023c",
+    "weld.png": "79edecfe80c9669f9d57468be3119e0d1f36b8182dec130627c7ba5b70675bb9"
+  },
+  "stage_times_seconds": {
+    "rest": 0.6,
+    "slash": 3.6,
+    "weld": 4.5,
+    "break": 6.7
+  },
+  "notes": [
+    "nearest-rank quantiles of glFinish-synchronized native rendered frames, VSync off",
+    "times are not frame times on a Vega 7 and no battery-power claim can be made",
+    "host contention and warm caches can reverse phase ranking; never infer GPU speedup from this run"
+  ],
+  "movie": {
+    "name": "greenhouse-raylib.mp4",
+    "width": 1280,
+    "height": 720,
+    "rate": 24,
+    "frames": 192,
+    "length_s": 8,
+    "codec": "H.264 / yuv420p",
+    "sha256": "0b0ccede0afb029d8f857f9a8c23049dbb6220ce639c9ce4f32de6868d7b8b07"
+  },
+  "clean_repeat_frame_result": "All four native PNG files are byte-identical across the two Release builds on the same renderer.",
+  "frame_budget_fraction_over_16_67ms": {
+    "timings.csv": {
+      "calm": 1.0,
+      "play": 1.0,
+      "stress": 1.0
+    },
+    "timings-repeat.csv": {
+      "calm": 1.0,
+      "play": 1.0,
+      "stress": 1.0
+    }
+  }
+}

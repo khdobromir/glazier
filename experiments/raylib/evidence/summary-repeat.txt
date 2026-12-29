@@ -1,0 +1,11 @@
+renderer=llvmpipe (LLVM 19.1.7, 256 bits)
+version=4.5 (Core Profile) Mesa 25.0.7-2+deb13u1
+size=1920x1080
+samples_per_phase=128
+warmup_per_phase=32
+vsync=off; sync=glFinish; transient capture overhead excluded
+stage_hero_mantis_shard_triangles=91212,9648,6864,304
+calm_ms p50=34.321 p95=41.615 p99=58.307 max=73.923
+play_ms p50=33.808 p95=61.704 p99=87.384 max=129.197
+stress_ms p50=59.935 p95=75.083 p99=89.159 max=111.273
+peak_RSS_KiB=154304
