@@ -47,7 +47,7 @@ static func _v(p:Variant) -> Vector2:
 
 func enter(data:Dictionary, progress:Dictionary, persistent:Dictionary={}) -> void:
 	if world.is_empty():configure(load_world())
-	room=data;flags=progress;joints=persistent.get("joints",{}).duplicate(true);_partial.clear()
+	room=data;flags=progress;joints=persistent.get("joints",{}).duplicate(true);_partial=persistent.get("partial",{}).duplicate(true)
 	_fixed.clear();_ledges.clear();_movers.clear();_previous.clear()
 	var i=0
 	for p in room.get("solids",[]):
@@ -87,6 +87,17 @@ func stop_platform(id:String, movement:Vector2) -> void:
 			_previous[id]=p.rect.position+Vector2(0,.18); return
 
 func step(hero_pos:Vector2,hero_box:Rect2,plate_view:Array,dt:float) -> Array[Dictionary]:
+	# A compound step survives loading, but detached material is not a floating
+	# progression token. Validate the existing committed support against its
+	# position so deliberate dismantling before pulling actually removes it.
+	if not _partial.is_empty():
+		for f in room.features:
+			if not _partial.get(f.id,false):continue
+			var anchored=false
+			for p in plate_view:
+				if p is Dictionary and p.get("kind")=="support" and str(p.get("room",room.id))==room.id and _v(p.get("xy",Vector2.ZERO)).distance_to(_v(f.at))<=1.35:
+					anchored=true;break
+			if not anchored:_partial.erase(f.id)
 	var events:Array[Dictionary]=_actors.step(hero_pos,hero_box,plate_view,dt)
 	_build_movers()
 	return events
@@ -99,7 +110,7 @@ func damage(actor_id:String,amount:float,source:Vector2,kind:String) -> Array[Di
 func snapshot() -> Dictionary:
 	# Boss attempts do not persist a half-finished attack or projectiles. Death
 	# restores the full safe generation (including defeated regular actors).
-	return {"joints":joints.duplicate(),"defeated":_actors.defeated.duplicate()}
+	return {"joints":joints.duplicate(),"partial":_partial.duplicate(),"defeated":_actors.defeated.duplicate()}
 
 func view() -> Dictionary:
 	return {"actors":_actors.actor_views(),"projectiles":_actors.shots.duplicate(true),
@@ -135,7 +146,7 @@ func use_joint(action:String,point:Vector2,reach:float=1.35) -> Array[Dictionary
 				"position":_v(best.at),"text":"Ступень держит. Теперь до кольца можно дотянуться."})
 			return result
 		if not _partial.get(best.id,false):return result
-	joints[best.id]=true
+	joints[best.id]=true;_partial.erase(best.id)
 	result.append({"kind":"joint_opened","flag":best.id,"id":best.id,"subject":best.id,"target":best.link,"xy":_v(best.at),
 		"position":_v(best.at),"text":best.text})
 	return result
@@ -198,12 +209,15 @@ func line(npc_id:String,progress:Dictionary,ending:String="") -> String:
 func validate_memory(room_id:String, data:Variant) -> bool:
 	if not _rooms.has(room_id) or data is not Dictionary:return false
 	for field in data:
-		if field not in ["joints","defeated"] or data[field] is not Dictionary:return false
+		if field not in ["joints","defeated","partial"] or data[field] is not Dictionary:return false
 	var raw:Dictionary=_rooms[room_id]
 	var joint_ids={}
+	var compounds={}
 	var actor_ids={}
 	for f in raw.features:
-		if f.kind=="route_joint":joint_ids[f.id]=true
+		if f.kind=="route_joint":
+			joint_ids[f.id]=true
+			if f.action=="weld_draw":compounds[f.id]=true
 	for e in raw.encounters:
 		actor_ids[e.id]=true
 		if e.enemy=="singers":actor_ids[str(e.id)+".echo"]=true
@@ -212,6 +226,8 @@ func validate_memory(room_id:String, data:Variant) -> bool:
 		if raw.boss=="choir":actor_ids[room_id+".boss.echo"]=true
 	for k in data.get("joints",{}):
 		if not joint_ids.has(k) or data.joints[k] is not bool:return false
+	for k in data.get("partial",{}):
+		if not compounds.has(k) or data.partial[k] is not bool or data.get("joints",{}).get(k,false):return false
 	for k in data.get("defeated",{}):
 		if not actor_ids.has(k) or data.defeated[k] is not bool:return false
 	return true
