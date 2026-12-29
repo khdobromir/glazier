@@ -1,0 +1,11 @@
+/build*/
+/dist/
+/exports/
+/artifacts/
+/.godot/
+**/.godot/
+**/.import/
+*.log
+*.tmp
+*.pyc
+__pycache__/
