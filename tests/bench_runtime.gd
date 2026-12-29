@@ -10,6 +10,10 @@ func _initialize() -> void:
     assert(Bench.distribution([]).count==0)
     var path: String=Bench.temporary_save_path()
     assert(path.begins_with("user://benchmark/run-") and path.ends_with("/body-of-glass.save"))
+    assert(Bench.valid_new_fixture_path(path))
+    assert(not Bench.valid_new_fixture_path("user://body-of-glass.save"))
+    assert(not Bench.valid_new_fixture_path("user://benchmark/body-of-glass.save"))
+    assert(not Bench.valid_new_fixture_path("user://benchmark/run/../../body-of-glass.save"))
     if OS.get_name()=="Linux":
         var node := Bench.new()
         assert(node._rss()>0,"read actual procfs RSS even when st_size is zero")

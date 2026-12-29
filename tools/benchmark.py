@@ -82,6 +82,8 @@ def table(report: dict) -> str:
                      f"{p['fraction_over_16_67']*100:8.1f} {p['draw_calls']['p95']:9.0f} "
                      f"{p['rss_kib']['peak_sampled']/1024:9.1f} {p['completed_transition_or_reload_ops']:4d}")
     lines.append("")
+    if "engine_start_to_first_processed_view_ms" in meta:
+        lines.append(f"Engine boot to first processed fixture: {meta['engine_start_to_first_processed_view_ms']} ms.")
     if "process_cpu_core_equivalents" in report["phases"][0]:
         core_text=", ".join(f"{p['name']} {p['process_cpu_core_equivalents']:.2f}"
                             for p in report["phases"] if p['process_cpu_core_equivalents']>=0)

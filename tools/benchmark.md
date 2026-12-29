@@ -27,6 +27,14 @@ The game refuses the normal save path in benchmark mode. Fixtures start with a n
 
 For each phase the report contains a warmup period before collection; standard phases have at least 480 physics ticks and 240 timing samples, quick 48/48. Histories include raw wall-clock frame intervals and nearest-rank p50, p95, p99, max, mean, fractions over 16.67 and 33.33 ms. Draw/object/primitive counters are measured in the same game renderer. Process/physics monitor times and a separate view/HUD script timer aid diagnosis. RSS sampled through Linux procfs, node/resource counts and driver-reported video memory are shown. Linux process CPU seconds and average core-equivalents are derived from process accounting ticks when `getconf CLK_TCK` is available. If readable, the harness samples AMD-style sysfs GPU-busy counters; it records device/vendor IDs without claiming a particular sysfs card is the rendering adapter. On a headless/cloud run they may be absent. Zero or missing GPU counters may mean unavailable, not zero GPU work. Each memory sample records its timestamp, simulation ticks and operation count so long-streaming trends can be inspected.
 
-A frame interval is the wall-clock delta between adjacent process callbacks; it includes scheduling, simulation and preceding rendering submission. This is not a GPU fence measurement. Operation latency includes the synchronous runtime call, view regeneration and committed save. Cold fixture time is initialization of that named scenario, not the process launch-to-menu time. The long test exposes trends in sampled memory and objects, not a formal leak proof.
+A frame interval is the wall-clock delta between adjacent process callbacks; it includes scheduling, simulation and preceding rendering submission. This is not a GPU fence measurement. Operation latency includes the synchronous runtime call, view regeneration and committed save. Cold fixture time is initialization of that named scenario, not the process launch-to-menu time. A separate engine-uptime startup marker measures boot-to-first-fixture setup/first processed view before warmup; this is not a GPU fence timestamp, nor necessarily a cold OS file cache. The long test exposes trends in sampled memory and objects, not a formal leak proof.
 
 Cloud/dummy headless can verify determinism and runner plumbing but cannot support visual performance claims. On offscreen software Vulkan, actual draw measurements are informative only about that device; they do not prove Vega 7's performance, power consumption or screen pacing. Real 60 Hz gameplay should be evaluated on the target laptop and with representative human input in addition to this benchmark.
+
+Developer regression commands (run from repository root with the pinned engine):
+
+```sh
+godot --headless --path . --script res://tests/bench_runtime.gd
+godot --headless --path . -- --benchmark --bench-quick --bench-report=/absolute/path/headless.json
+python3 tools/benchmark.py --validate-existing /absolute/path/headless.json --allow-dummy
+```

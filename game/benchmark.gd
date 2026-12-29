@@ -73,6 +73,12 @@ var gpu_devices: Dictionary = {}
 static func temporary_save_path() -> String:
     return "user://benchmark/run-%d-%d/body-of-glass.save" % [OS.get_process_id(),Time.get_ticks_usec()]
 
+static func valid_new_fixture_path(path: String) -> bool:
+    var dedicated: String=ProjectSettings.globalize_path("user://benchmark/").simplify_path()
+    if not dedicated.ends_with("/"):dedicated+="/"
+    var owned: String=ProjectSettings.globalize_path(path).simplify_path()
+    return owned.begins_with(dedicated) and owned.get_base_dir()!=dedicated.trim_suffix("/") and not FileAccess.file_exists(owned) and not FileAccess.file_exists(owned+".bak")
+
 func setup(s: GlazierSession,v: GlazierView,a: GlazierAudio,u: GlazierUI) -> void:
     session=s
     view=v
@@ -124,15 +130,15 @@ func start(args: PackedStringArray) -> void:
             requested_size=Vector2i(int(wh[0]),int(wh[1]))
             if requested_size.x<320 or requested_size.x>3840 or requested_size.y<180 or requested_size.y>2160 or requested_size.x*9!=requested_size.y*16:
                 _error("size must be 16:9 from 320x180 to 3840x2160");return
+        elif argument.begins_with("--bench-"):
+            _error("unknown benchmark option "+argument);return
     if report_path.is_empty():
-        report_path=OS.get_user_data_dir().path_join("benchmark").path_join("report-%d.json"%Time.get_unix_time_from_system())
+        report_path=OS.get_user_data_dir().path_join("benchmark").path_join("report-%d-%d.json"%[OS.get_process_id(),Time.get_unix_time_from_system()])
     report_path=ProjectSettings.globalize_path(report_path)
     if not report_path.is_absolute_path() or not report_path.ends_with(".json"):
         _error("absolute .json report filename required");return
-    var dedicated: String = ProjectSettings.globalize_path("user://benchmark/").simplify_path()
-    if not dedicated.ends_with("/"): dedicated += "/"
     var owned: String = session.store.path.simplify_path()
-    if not owned.begins_with(dedicated) or owned.get_base_dir()==dedicated.trim_suffix("/") or FileAccess.file_exists(owned) or FileAccess.file_exists(owned+".bak"):
+    if not valid_new_fixture_path(owned):
         _error("requires new unique user://benchmark/<run>/body-of-glass.save; will not overwrite a normal or existing save")
         return
     if report_path.simplify_path()==owned or report_path.simplify_path()==owned+".bak":
@@ -203,6 +209,9 @@ func _environment() -> Dictionary:
         "audio_driver":AudioServer.get_driver_name(),
         "screen_refresh_hz":DisplayServer.screen_get_refresh_rate() if DisplayServer.get_name()!="headless" else -1.0,
         "cpu_clock_ticks_hz":clock_ticks_hz,"sysfs_gpu_devices":gpu_devices,
+        "mesa_worker_hint":OS.get_environment("LP_NUM_THREADS"),
+        "force_software_gl":OS.get_environment("LIBGL_ALWAYS_SOFTWARE")=="1",
+        "vulkan_icd_override_present":OS.has_environment("VK_DRIVER_FILES"),
         
         "world_revision":session.world.get("revision",""),
         "algorithm":"wall-clock elapsed between adjacent processed/drawn frame callbacks; includes scheduling, normal physics and previous rendering submission; not a GPU fence/timestamp measurement",
@@ -360,6 +369,7 @@ func _begin_next() -> void:
     if phase_index==0:
         metadata["drawn_frames_initial"]=Engine.get_frames_drawn()
         metadata["resolution_initial"]=_resolution()
+        metadata["engine_start_to_first_fixture_setup_ms"]=Time.get_ticks_msec()
     print("BENCH starting ",current.name," fixture=",session.room_id)
 
 func _command() -> Dictionary:
@@ -457,6 +467,8 @@ func _process(delta: float) -> void:
     state["look"]=0.0;state["shake"]=.4;state["flashes"]=.6
     view.render_frame(state,delta)
     ui.update_hud(state)
+    if phase_index==0 and warm_frames==0:
+        metadata["engine_start_to_first_processed_view_ms"]=Time.get_ticks_msec()
     if measured:
         view_ms.append(float(Time.get_ticks_usec()-t0)/1000.0)
         if frame_ms.size()==1 or frame_ms.size()%30==0:_memory()
