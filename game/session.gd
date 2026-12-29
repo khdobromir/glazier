@@ -92,6 +92,15 @@ func _validate_snapshot(s: Dictionary) -> bool:
 		if not id is String or not rooms.has(id): return false
 	for a: Dictionary in world.abilities:
 		if (a.id in s.ledger.get("abilities",[])) != bool(s.flags.get(a.id,false)): return false
+	var body_mass := 0
+	for pane: Dictionary in s.ledger.get("plates",{}).values():
+		if pane.get("tag","")=="body": body_mass += 1
+	var fixed: Array[Rect2] = []
+	var room: Dictionary = rooms[s.room]
+	for i: int in range(int(room.floorCount)):
+		var a: Array = room.solids[i]
+		fixed.append(Rect2(float(a[0]),float(a[1]),float(a[2]),float(a[3])))
+	if not player.can_stand(p,body_mass,fixed): return false
 	return true
 
 func _apply(s: Dictionary) -> void:
@@ -314,10 +323,11 @@ func _transfer(aim: Vector2) -> void:
 			if score > best: best=score; pane=p
 	if pane.is_empty(): _notice("Нет подготовленной пластины на линии."); return
 	var destination := _vec(pane.xy)
-	var solid := chamber.solids()
-	# Land on the nearest top below the pane; do not enter a wall.
+	var solid := _blocking_rects()
+	if pane.get("kind","")=="support" and pane.get("rect") is Rect2: solid.erase(pane.rect)
+	# The destination may be recovered from a support; all other physical glass remains solid.
 	var feet := destination
-	for offset: float in [0.0,0.16,0.35,-0.16]:
+	for offset: float in [0.0,0.16,0.35,0.6,0.9,-0.16]:
 		var try_feet := destination + Vector2(0,offset)
 		if player.can_stand(try_feet,1,solid): feet=try_feet; break
 	var clear := player.can_stand(feet,1,solid)
@@ -341,8 +351,31 @@ func _pickups() -> void:
 	var clear := player.can_stand(player.pos,ledger.body_count()+1,_blocking_rects())
 	ledger.gather(String(p.id),room_id,player.pos,clear,_blocking_rects())
 
-func _interact() -> void:
+func interaction_options() -> Array[Dictionary]:
 	var options := chamber.interactions(player.pos,flags)
+	var pane := _near_plate(player.pos+Vector2(0,0.5),1.45,["loose","collector","stock","lodged"])
+	if not pane.is_empty():
+		var at := _vec(pane.xy)
+		options.append({"kind":"plate","id":pane.id,"plate":pane,"position":at,
+			"name":"Пластина · "+String(pane.get("mark","")),"distance":player.pos.distance_to(at),"locked":false})
+	options.sort_custom(func(a: Dictionary,b: Dictionary) -> bool: return float(a.get("distance",100.0)) < float(b.get("distance",100.0)))
+	return options
+
+func _interact_plate(pane: Dictionary) -> void:
+	if ledger.body_count()<8:
+		if ledger.gather(String(pane.id),room_id,player.pos,player.can_stand(player.pos,ledger.body_count()+1,_blocking_rects()),_blocking_rects()):
+			pending_swap = ""
+	elif pending_swap == String(pane.id):
+		if ledger.swap(String(pane.id),_selected_body(),room_id,player.pos,true,_blocking_rects()):
+			_notice("Пластина заменена. Прежняя осталась здесь.")
+			checkpoint()
+		pending_swap = ""
+	else:
+		pending_swap = String(pane.id)
+		_notice("F ещё раз: заменить выбранную пластину " + str(selected_slot+1) + " · " + String(pane.get("mark","")))
+
+func _interact() -> void:
+	var options := interaction_options()
 	if not options.is_empty():
 		var i: Dictionary = options.front()
 		var kind := String(i.kind)
@@ -350,6 +383,13 @@ func _interact() -> void:
 			_notice("Путь закрыт. " + String(i.get("action","")) + " " + str(i.get("missing",[])))
 			return
 		match kind:
+			"furnace":
+				checkpoint()
+				_notice("Безопасный снимок у печи.")
+				return
+			"plate":
+				_interact_plate(i.plate)
+				return
 			"door":
 				if bool(i.get("locked",false)):
 					_notice(String(i.get("text","Стеклянный шов ещё закрыт.")))
@@ -405,25 +445,8 @@ func _interact() -> void:
 			"inscription","landmark":
 				_notice(String(i.get("text","")))
 				return
-	# A furnace is explicitly safe; this is never an autoheal.
-	if room_data.checkpoint != null and player.pos.distance_to(_vec(room_data.checkpoint)) < 1.35:
-		checkpoint()
-		_notice("Безопасный снимок у печи.")
-		return
-	var pane := _near_plate(player.pos+Vector2(0,0.5),1.45,["loose","collector","stock","lodged"])
-	if pane.is_empty():
-		pending_swap = ""
-		return
-	if ledger.body_count()<8:
-		ledger.gather(String(pane.id),room_id,player.pos,player.can_stand(player.pos,ledger.body_count()+1,_blocking_rects()),_blocking_rects())
-	elif pending_swap == String(pane.id):
-		if ledger.swap(String(pane.id),_selected_body(),room_id,player.pos,true,_blocking_rects()):
-			_notice("Пластина заменена. Прежняя осталась здесь.")
-			checkpoint()
-		pending_swap = ""
-	else:
-		pending_swap = String(pane.id)
-		_notice("F ещё раз: заменить выбранную пластину " + str(selected_slot+1) + " · " + String(pane.get("mark","")))
+	pending_swap = ""
+	pending_offer = false
 
 func _consume(items: Array) -> bool:
 	for item: Dictionary in items:
@@ -539,6 +562,6 @@ func view_state() -> Dictionary:
 	s["abilities"]=ledger.abilities
 	s["selected_slot"]=selected_slot
 	s["ending"]=ending
-	s["options"]=chamber.interactions(player.pos,flags)
+	s["options"]=interaction_options()
 	s["active_ticks"]=active_ticks
 	return s

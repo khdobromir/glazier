@@ -19,7 +19,7 @@
 | R (удержание) | Разобрать выбранную опору, не стоя на ней |
 | W, ↓, Tab, Esc, F11 | Осмотреться, карта, пауза, полный экран |
 
-Поддерживается геймпад, правый стик задаёт направление. Клавиши и кнопки переназначаются в настройках. Восстановление у печи возвращает совместное состояние героя и мира к безопасному снимку. Новый старт архивирует прежнее сохранение.
+Поддерживается геймпад, правый стик задаёт направление, нажатие левого стика переключает выбранную пластину. Клавиши и кнопки переназначаются в настройках. Восстановление у печи возвращает совместное состояние героя и мира к безопасному снимку. Новый старт архивирует прежнее сохранение.
 
 ## Исходники и тесты
 
@@ -30,6 +30,7 @@ godot --path .
 python3 tools/validate_world.py
 python3 assets/art/source/verify.py
 ./tools/test_all.sh
+./tools/run_campaign.sh
 # Для релизной сборки нужен официальный Linux release template той же версии:
 python3 experiments/godot/tools/get_linux_template.py "$HOME/.cache/glazier/godot-4.8"
 GLAZIER_TEMPLATE="$HOME/.cache/glazier/godot-4.8/linux_release.x86_64" ./tools/build_release.sh
@@ -39,6 +40,6 @@ GLAZIER_TEMPLATE="$HOME/.cache/glazier/godot-4.8/linux_release.x86_64" ./tools/b
 
 ## Проверка на своём компьютере
 
-`./glazier -- --benchmark --bench-cap=0 --bench-size=1920x1080 --bench-quality=1 --bench-report=benchmark-uncapped.json`
+`./glazier -- --benchmark --bench-cap=0 --bench-size=1920x1080 --bench-quality=1 --bench-report="$PWD/benchmark-uncapped.json"`
 
 Затем повторите с `--bench-cap=60`; при необходимости режим `--bench-long`. Бенчмарк использует отдельный тестовый слот, не меняет обычное сохранение. Отчёт различает реальное разрешение окна и внутренний масштаб 3D. Сценарий не является прохождением кампании.

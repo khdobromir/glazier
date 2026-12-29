@@ -22,7 +22,7 @@ var fatal_error := ""
 var quitting := false
 
 const ACTIONS := ["move_left","move_right","jump","drop","attack","fire","recall","pulse","dash",
-	"interact","map","pause","transfer","release","look_up","look_down"]
+	"interact","map","pause","transfer","release","look_up","look_down","cycle_slot"]
 
 func _ready() -> void:
 	var manifest := FileAccess.get_file_as_string("res://design/world.json")
@@ -32,7 +32,7 @@ func _ready() -> void:
 		get_tree().quit(2)
 		return
 	world = parsed
-	_load_settings()
+	if not "--benchmark" in OS.get_cmdline_user_args(): _load_settings()
 	_install_controls()
 	view = GlazierView.new()
 	add_child(view)
@@ -106,6 +106,7 @@ func _install_controls() -> void:
 	_button("map",JOY_BUTTON_BACK); _button("pause",JOY_BUTTON_START)
 	_axis("transfer",JOY_AXIS_TRIGGER_LEFT,1); _button("release",JOY_BUTTON_RIGHT_STICK)
 	_button("look_up",JOY_BUTTON_DPAD_UP); _button("drop",JOY_BUTTON_DPAD_DOWN)
+	_button("cycle_slot",JOY_BUTTON_LEFT_STICK)
 	for a: String in settings.get("bindings",{}):
 		for binding: Dictionary in settings.bindings[a]: _set_binding(a,binding)
 
@@ -275,6 +276,7 @@ func _physics_process(_dt:float) -> void:
 	if Input.is_action_just_pressed("pause"): _pause(); return
 	if Input.is_action_just_pressed("map"): _map(); return
 	if ui.is_blocking(): return
+	if Input.is_action_just_pressed("cycle_slot"): session.selected_slot=(session.selected_slot+1)%8
 	session.tick(_command())
 	_handle_events(session.drain())
 	var state:=session.view_state()
